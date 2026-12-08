@@ -1,0 +1,10 @@
+deps/
+main
+app
+*.ll
+*.o
+*.ucg
+*.ast
+*.db
+*.db-*
+.DS_Store

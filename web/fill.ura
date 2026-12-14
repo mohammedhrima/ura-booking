@@ -1,0 +1,44 @@
+fn fill_slots(slots Slots) String:
+    out String = ""
+    i i32 = 0
+    while i < slots.size:
+        s Slot = slots[i]
+        label String
+        label = s.label
+        if not s.taken:
+            id String = $"{s.id}"
+            line String = tpls.slot_open.replace("{{ID}}", id.chars())
+            line = line.replace("{{LABEL}}", label.chars())
+            out.join(line.chars())
+        else:
+            line String = tpls.slot_taken.replace("{{LABEL}}", label.chars())
+            out.join(line.chars())
+        i += 1
+    return out
+
+fn fill_books(books Bookings) String:
+    if books.size == 0:
+        return tpls.bookings_empty
+    out String = ""
+    j i32 = 0
+    while j < books.size:
+        b Booking = books[j]
+        id String = $"{b.id}"
+        slot String
+        slot = b.slot_label
+        name String
+        name = b.name
+        line String = tpls.booking_row.replace("{{ID}}", id.chars())
+        line = line.replace("{{SLOT}}", slot.chars())
+        line = line.replace("{{NAME}}", name.chars())
+        out.join(line.chars())
+        j += 1
+    return out
+
+fn stitch(shtml String, bhtml String, flash_html i8[]) Html:
+    out Html
+    out = tpls.index
+    out = out.replace("{{FLASH}}", flash_html)
+    out = out.replace("{{SLOTS}}", shtml.chars())
+    out = out.replace("{{BOOKINGS}}", bhtml.chars())
+    return out

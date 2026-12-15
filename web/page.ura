@@ -1,0 +1,29 @@
+struct Page:
+    pub fn load() Status:
+        return load_all()
+
+    pub fn home() Promise<Html>:
+        match render(""):
+            case fail(e):
+                return Promise::fail(e)
+            case pending():
+                return Promise::pending()
+            case ok(h):
+                return Promise::ok(h)
+
+    pub fn home(msg String) Promise<Html>:
+        m String
+        m = msg
+        note String = tpls.flash.replace("{{MSG}}", m.chars())
+        match render(note.chars()):
+            case fail(e):
+                return Promise::fail(e)
+            case pending():
+                return Promise::pending()
+            case ok(h):
+                return Promise::ok(h)
+
+    pub fn redirect(url String) Promise<Html>:
+        u String
+        u = url
+        return Promise::ok(tpls.redirect.replace("{{URL}}", u.chars()))

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ura · booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0c0f;
+  --fg: #eceef1;
+  --dim: #8b939e;
+  --line: #1c222b;
+  --lift: #12161c;
+  --accent: #6ee7b7;
+  --accent-ink: #042f1e;
+  --warn: #f0a8a0;
+  --warn-bg: #2a1514;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 400 15px/1.5 "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+.brand {
+  margin: 0;
+  font: 700 1.15rem/1 Space Grotesk, sans-serif;
+  letter-spacing: -.02em;
+  color: var(--accent);
+}
+h1 {
+  margin: .85rem 0 .35rem;
+  font: 700 clamp(1.75rem, 5vw, 2.15rem)/1.15 Space Grotesk, sans-serif;
+  letter-spacing: -.03em;
+}
+.lead {
+  margin: 0 0 1.75rem;
+  color: var(--dim);
+  max-width: 26rem;
+}
+.flash {
+  margin: 0 0 1.25rem;
+  padding: .7rem .9rem;
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid #4a2422;
+  font-size: .92rem;
+}
+h2 {
+  margin: 2rem 0 .5rem;
+  font: 600 .72rem/1 "IBM Plex Sans", sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.slots, .books {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.slot, .book, .empty {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.slot.taken { color: var(--dim); }
+.slot form {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  margin: 0;
+}
+.when {
+  flex: 0 0 6.5rem;
+  font: 500 .95rem/1.2 Space Grotesk, sans-serif;
+  letter-spacing: -.01em;
+}
+.slot.taken .when { text-decoration: line-through; }
+.tag {
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+input[name="name"] {
+  flex: 1;
+  min-width: 7rem;
+  font: inherit;
+  color: var(--fg);
+  background: var(--lift);
+  border: 1px solid var(--line);
+  padding: .45rem .65rem;
+  outline: none;
+}
+input[name="name"]:focus { border-color: #3a4656; }
+input[name="name"]::placeholder { color: #5c6672; }
+button {
+  font: 600 .85rem/1 Space Grotesk, sans-serif;
+  letter-spacing: .02em;
+  padding: .5rem .9rem;
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.06); }
+button:active { transform: translateY(1px); }
+.book { color: var(--dim); font-size: .95rem; }
+.book .id {
+  flex: 0 0 2rem;
+  font-variant-numeric: tabular-nums;
+  color: #4a5563;
+  font-size: .8rem;
+}
+.book strong { color: var(--fg); font-weight: 600; }
+.empty {
+  color: var(--dim);
+  font-style: italic;
+  border-bottom: 1px solid var(--line);
+}
+.foot {
+  margin: 2rem 0 0;
+  font-size: .85rem;
+}
+.foot a {
+  color: var(--dim);
+  text-decoration: none;
+}
+.foot a:hover { color: var(--accent); }
+@media (max-width: 480px) {
+  .slot form { flex-direction: column; align-items: stretch; }
+  .when { flex-basis: auto; }
+  button { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+<p class="brand">ura</p>
+<h1>Booking</h1>
+<p class="lead">Pick an open slot and leave your name.</p>
+{{FLASH}}
+<h2>Open slots</h2>
+<ul class="slots">{{SLOTS}}</ul>
+<h2>Bookings</h2>
+<ul class="books">{{BOOKINGS}}</ul>
+<p class="foot"><a href="/">Refresh</a></p>
+</main>
+</body>
+</html>

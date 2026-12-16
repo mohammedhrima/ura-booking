@@ -1,0 +1,20 @@
+fn render(flash_html i8[]) Promise<Html>:
+    slots Slots
+    books Bookings
+    match Slot::all():
+        case fail(e):
+            return Promise::fail(e)
+        case pending():
+            return Promise::pending()
+        case ok(s):
+            slots = s
+    match Booking::all():
+        case fail(e):
+            return Promise::fail(e)
+        case pending():
+            return Promise::pending()
+        case ok(b):
+            books = b
+    shtml String = fill_slots(slots)
+    bhtml String = fill_books(books)
+    return Promise::ok(stitch(shtml, bhtml, flash_html))

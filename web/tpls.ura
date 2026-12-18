@@ -1,0 +1,31 @@
+struct Tpls:
+    index Html
+    flash Html
+    slot_open Html
+    slot_taken Html
+    booking_row Html
+    bookings_empty Html
+    redirect Html
+
+tpls Tpls
+tpl_ready bool
+loaded Html
+
+fn read_tpl(path String) Promise<Html>:
+    match File::read_text(path):
+        case fail(e):
+            return Promise::fail(e)
+        case pending():
+            return Promise::pending()
+        case ok(raw):
+            return Promise::ok(raw)
+
+fn load_one(path String) Status:
+    match read_tpl(path):
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("tpl pending\n")
+        case ok(raw):
+            loaded = raw
+            return Status::ok(0)

@@ -3,7 +3,8 @@ struct Page:
         return load_all()
 
     pub fn home() Promise<Html>:
-        match render(""):
+        empty String = ""
+        match render(empty):
             case fail(e):
                 return Promise::fail(e)
             case pending():
@@ -14,8 +15,8 @@ struct Page:
     pub fn home(msg String) Promise<Html>:
         m String
         m = msg
-        note String = tpls.flash.replace("{{MSG}}", m.chars())
-        match render(note.chars()):
+        note String = tpls.flash.replace("{{MSG}}", $m)
+        match render(note):
             case fail(e):
                 return Promise::fail(e)
             case pending():
@@ -26,4 +27,4 @@ struct Page:
     pub fn redirect(url String) Promise<Html>:
         u String
         u = url
-        return Promise::ok(tpls.redirect.replace("{{URL}}", u.chars()))
+        return Promise::ok(tpls.redirect.replace("{{URL}}", $u))

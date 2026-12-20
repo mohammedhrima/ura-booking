@@ -7,12 +7,12 @@ fn fill_slots(slots Slots) String:
         label = s.label
         if not s.taken:
             id String = $"{s.id}"
-            line String = tpls.slot_open.replace("{{ID}}", id.chars())
-            line = line.replace("{{LABEL}}", label.chars())
-            out.join(line.chars())
+            line String = tpls.slot_open.replace("{{ID}}", $id)
+            line = line.replace("{{LABEL}}", $label)
+            out.join($line)
         else:
-            line String = tpls.slot_taken.replace("{{LABEL}}", label.chars())
-            out.join(line.chars())
+            line String = tpls.slot_taken.replace("{{LABEL}}", $label)
+            out.join($line)
         i += 1
     return out
 
@@ -28,17 +28,17 @@ fn fill_books(books Bookings) String:
         slot = b.slot_label
         name String
         name = b.name
-        line String = tpls.booking_row.replace("{{ID}}", id.chars())
-        line = line.replace("{{SLOT}}", slot.chars())
-        line = line.replace("{{NAME}}", name.chars())
-        out.join(line.chars())
+        line String = tpls.booking_row.replace("{{ID}}", $id)
+        line = line.replace("{{SLOT}}", $slot)
+        line = line.replace("{{NAME}}", $name)
+        out.join($line)
         j += 1
     return out
 
-fn stitch(shtml String, bhtml String, flash_html i8[]) Html:
+fn stitch(shtml String, bhtml String, flashHtml String) Html:
     out Html
     out = tpls.index
-    out = out.replace("{{FLASH}}", flash_html)
-    out = out.replace("{{SLOTS}}", shtml.chars())
-    out = out.replace("{{BOOKINGS}}", bhtml.chars())
+    out = out.replace("{{FLASH}}", $flashHtml)
+    out = out.replace("{{SLOTS}}", $shtml)
+    out = out.replace("{{BOOKINGS}}", $bhtml)
     return out

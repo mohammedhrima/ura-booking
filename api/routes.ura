@@ -4,31 +4,42 @@ fn routes() Http:
     app.get("/", req &Request) Response:
         match Page::home():
             case fail(e):
-                return Response::status(500).html(e.trim())
+                return Response::status(HttpStatus::internalError).html(e.trim())
             case pending():
-                return Response::status(500).html("pending")
+                return Response::status(HttpStatus::internalError).html("pending")
             case ok(body):
-                return Response::status(200).html(body)
+                return Response::status(HttpStatus::ok).html(body)
 
     app.post("/book", req &Request) Response:
+        booked bool = False
+        why String
         match book(req.body):
             case fail(e):
-                match Page::home(e.trim()):
-                    case fail(_):
-                        return Response::status(400).html(e.trim())
-                    case pending():
-                        return Response::status(400).html(e.trim())
-                    case ok(body):
-                        return Response::status(400).html(body)
+                why = e.trim()
             case pending():
-                return Response::status(500).html("pending")
+                return Response::status(HttpStatus::internalError).html("pending")
             case ok(_):
-                match Page::redirect("/"):
-                    case fail(e):
-                        return Response::status(500).html(e.trim())
-                    case pending():
-                        return Response::status(500).html("pending")
-                    case ok(body):
-                        return Response::status(200).html(body)
+                booked = True
+
+        if booked:
+            body Html
+            match Page::redirect("/"):
+                case fail(e):
+                    return Response::status(HttpStatus::internalError).html(e.trim())
+                case pending():
+                    return Response::status(HttpStatus::internalError).html("pending")
+                case ok(page):
+                    body = page
+            return Response::status(HttpStatus::ok).html(body)
+
+        body Html
+        match Page::home(why):
+            case fail(_):
+                return Response::status(HttpStatus::badRequest).html(why)
+            case pending():
+                return Response::status(HttpStatus::badRequest).html(why)
+            case ok(page):
+                body = page
+        return Response::status(HttpStatus::badRequest).html(body)
 
     return app

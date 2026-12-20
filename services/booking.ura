@@ -19,7 +19,7 @@ fn safe_name(name String) bool:
     return name.size > 0
 
 fn book(body String) Status:
-    slot_id i32 = form_value(body, "slot").to_int()
+    slot_id i32 = form_value(body, "slot").toInt()
     name String = form_value(body, "name")
     if not safe_name(name):
         return Status::fail("bad name\n")

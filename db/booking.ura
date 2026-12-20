@@ -10,7 +10,7 @@ struct Booking:
 
     pub fn from_row(row Strings) Booking:
         return {
-            id: row[0].to_int(),
+            id: row[0].toInt(),
             slot_id: 0,
             name: row[2],
             slot_label: row[1]

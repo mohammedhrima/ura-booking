@@ -22,24 +22,16 @@ fn routes() Http:
                 booked = True
 
         if booked:
-            body Html
-            match Page::redirect("/"):
-                case fail(e):
-                    return Response::status(HttpStatus::internalError).html(e.trim())
-                case pending():
-                    return Response::status(HttpStatus::internalError).html("pending")
-                case ok(page):
-                    body = page
+            body Html = match Page::redirect("/"):
+                        case fail(e):   return Response::status(HttpStatus::internalError).html(e.trim())
+                        case pending(): return Response::status(HttpStatus::internalError).html("pending")
+                        case ok(page):  page
             return Response::status(HttpStatus::ok).html(body)
 
-        body Html
-        match Page::home(why):
-            case fail(_):
-                return Response::status(HttpStatus::badRequest).html(why)
-            case pending():
-                return Response::status(HttpStatus::badRequest).html(why)
-            case ok(page):
-                body = page
+        body Html = match Page::home(why):
+                    case fail(_):   return Response::status(HttpStatus::badRequest).html(why)
+                    case pending(): return Response::status(HttpStatus::badRequest).html(why)
+                    case ok(page):  page
         return Response::status(HttpStatus::badRequest).html(body)
 
     return app

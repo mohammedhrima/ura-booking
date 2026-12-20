@@ -5,14 +5,12 @@ struct Schema:
                 return Status::fail(e)
             case pending():
                 return Status::fail("schema pending\n")
-            case ok(_):
 
         match bookings():
             case fail(e):
                 return Status::fail(e)
             case pending():
                 return Status::fail("schema pending\n")
-            case ok(_):
 
         return seed_slots()
 
@@ -28,8 +26,7 @@ fn slots() Status:
             return Status::fail(e)
         case pending():
             return Status::fail("schema pending\n")
-        case ok(_):
-            return Status::ok(0)
+    return Status::ok(0)
 
 fn bookings() Status:
     q Query = {
@@ -43,5 +40,4 @@ fn bookings() Status:
             return Status::fail(e)
         case pending():
             return Status::fail("schema pending\n")
-        case ok(_):
-            return Status::ok(0)
+    return Status::ok(0)

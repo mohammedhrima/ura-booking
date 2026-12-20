@@ -6,14 +6,10 @@ pub fn all() Promise<Slots>:
         order: "id"
     }
 
-    rows Rows
-    match store.execute(q):
-        case fail(e):
-            return Promise::fail(e)
-        case pending():
-            return Promise::pending()
-        case ok(r):
-            rows = r
+    rows Rows = match store.execute(q):
+                case fail(e):   return Promise::fail(e)
+                case pending(): return Promise::pending()
+                case ok(r):     r
 
     list Slots
     for row in rows:
@@ -28,14 +24,10 @@ pub fn find(id i32) Promise<Slot>:
         where: $"id = {id}"
     }
 
-    rows Rows
-    match store.execute(q):
-        case fail(e):
-            return Promise::fail(e)
-        case pending():
-            return Promise::pending()
-        case ok(r):
-            rows = r
+    rows Rows = match store.execute(q):
+                case fail(e):   return Promise::fail(e)
+                case pending(): return Promise::pending()
+                case ok(r):     r
 
     if rows.size == 0:
         return Promise::fail("unknown slot\n")
@@ -54,5 +46,4 @@ fn mark_taken() Status:
             return Status::fail(e)
         case pending():
             return Status::fail("pending\n")
-        case ok(_):
-            return Status::ok(0)
+    return Status::ok(0)

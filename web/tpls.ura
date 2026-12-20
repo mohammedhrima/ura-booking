@@ -12,14 +12,10 @@ tpl_ready bool
 loaded Html
 
 fn read_tpl(path String) Promise<Html>:
-    file File
-    match File::open(path):
-        case fail(e):
-            return Promise::fail(e)
-        case pending():
-            return Promise::pending()
-        case ok(got):
-            file = got
+    file File = match File::open(path):
+                case fail(e):   return Promise::fail(e)
+                case pending(): return Promise::pending()
+                case ok(got):   got
 
     match file.readfull():
         case fail(e):
@@ -37,4 +33,4 @@ fn load_one(path String) Status:
             return Status::fail("tpl pending\n")
         case ok(raw):
             loaded = raw
-            return Status::ok(0)
+    return Status::ok(0)

@@ -4,37 +4,30 @@ fn load_all() Status:
     match load_one("web/index.html"):
         case fail(e):
             return Status::fail(e)
-        case ok(_):
-            tpls.index = loaded
+    tpls.index = loaded
     match load_one("web/flash.html"):
         case fail(e):
             return Status::fail(e)
-        case ok(_):
-            tpls.flash = loaded
+    tpls.flash = loaded
     match load_one("web/slot_open.html"):
         case fail(e):
             return Status::fail(e)
-        case ok(_):
-            tpls.slot_open = loaded
+    tpls.slot_open = loaded
     match load_one("web/slot_taken.html"):
         case fail(e):
             return Status::fail(e)
-        case ok(_):
-            tpls.slot_taken = loaded
+    tpls.slot_taken = loaded
     match load_one("web/booking_row.html"):
         case fail(e):
             return Status::fail(e)
-        case ok(_):
-            tpls.booking_row = loaded
+    tpls.booking_row = loaded
     match load_one("web/bookings_empty.html"):
         case fail(e):
             return Status::fail(e)
-        case ok(_):
-            tpls.bookings_empty = loaded
+    tpls.bookings_empty = loaded
     match load_one("web/redirect.html"):
         case fail(e):
             return Status::fail(e)
-        case ok(_):
-            tpls.redirect = loaded
+    tpls.redirect = loaded
     tpl_ready = True
     return Status::ok(0)

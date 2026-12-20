@@ -26,14 +26,10 @@ fn book(body String) Status:
     if slot_id <= 0:
         return Status::fail("missing slot\n")
 
-    slot Slot
-    match Slot::find(slot_id):
-        case fail(e):
-            return Status::fail(e)
-        case pending():
-            return Status::fail("pending\n")
-        case ok(s):
-            slot = s
+    slot Slot = match Slot::find(slot_id):
+                case fail(e):   return Status::fail(e)
+                case pending(): return Status::fail("pending\n")
+                case ok(s):     s
 
     if slot.taken:
         return Status::fail("slot already taken\n")
@@ -43,5 +39,4 @@ fn book(body String) Status:
             return Status::fail(e)
         case pending():
             return Status::fail("pending\n")
-        case ok(_):
     return slot.mark_taken()

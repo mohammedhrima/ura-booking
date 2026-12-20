@@ -7,5 +7,4 @@ fn setup(path String) Status:
             return Status::fail(e)
         case pending():
             return Status::fail("db pending\n")
-        case ok(_):
     return Schema::migrate()

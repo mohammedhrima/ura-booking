@@ -1,7 +1,6 @@
 fn fill_slots(slots Slots) String:
     out String = ""
-    i i32 = 0
-    while i < slots.size:
+    for i in Range::new(0, slots.size):
         s Slot = slots[i]
         label String
         label = s.label
@@ -13,15 +12,13 @@ fn fill_slots(slots Slots) String:
         else:
             line String = tpls.slot_taken.replace("{{LABEL}}", $label)
             out.join($line)
-        i += 1
     return out
 
 fn fill_books(books Bookings) String:
     if books.size == 0:
         return tpls.bookings_empty
     out String = ""
-    j i32 = 0
-    while j < books.size:
+    for j in Range::new(0, books.size):
         b Booking = books[j]
         id String = $"{b.id}"
         slot String
@@ -32,7 +29,6 @@ fn fill_books(books Bookings) String:
         line = line.replace("{{SLOT}}", $slot)
         line = line.replace("{{NAME}}", $name)
         out.join($line)
-        j += 1
     return out
 
 fn stitch(shtml String, bhtml String, flashHtml String) Html:

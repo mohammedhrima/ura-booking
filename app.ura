@@ -1,7 +1,6 @@
 use "@/core"
 use "@/http"
 use "@/db"
-use "@/posix"
 
 use "./db/client"
 use "./db/schema"

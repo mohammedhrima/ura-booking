@@ -2,7 +2,7 @@ pub fn all() Promise<Slots>:
     q Query = {
         cmd: "select",
         table: "slots",
-        cols: "id, label, taken",
+        cols: ["id", "label", "taken"],
         order: "id"
     }
 
@@ -20,7 +20,7 @@ pub fn find(id i32) Promise<Slot>:
     q Query = {
         cmd: "select",
         table: "slots",
-        cols: "id, label, taken",
+        cols: ["id", "label", "taken"],
         where: $"id = {id}"
     }
 
@@ -46,4 +46,4 @@ fn mark_taken() Status:
             return Status::fail(e)
         case pending():
             return Status::fail("pending\n")
-    return Status::ok(0)
+    return Status::ok()

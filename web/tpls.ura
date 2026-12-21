@@ -33,4 +33,4 @@ fn load_one(path String) Status:
             return Status::fail("tpl pending\n")
         case ok(raw):
             loaded = raw
-    return Status::ok(0)
+    return Status::ok()

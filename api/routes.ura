@@ -18,7 +18,7 @@ fn routes() Http:
                 why = e.trim()
             case pending():
                 return Response::status(HttpStatus::internalError).html("pending")
-            case ok(_):
+            case ok():
                 booked = True
 
         if booked:

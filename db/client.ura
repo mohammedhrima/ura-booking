@@ -1,7 +1,7 @@
 store Db
 
 fn setup(path String) Status:
-    store = Db::create(Driver::SQLITE)
+    store = Db::new(Driver::SQLITE)
     match store.connect(path):
         case fail(e):
             return Status::fail(e)

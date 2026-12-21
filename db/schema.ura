@@ -26,7 +26,7 @@ fn slots() Status:
             return Status::fail(e)
         case pending():
             return Status::fail("schema pending\n")
-    return Status::ok(0)
+    return Status::ok()
 
 fn bookings() Status:
     q Query = {
@@ -40,4 +40,4 @@ fn bookings() Status:
             return Status::fail(e)
         case pending():
             return Status::fail("schema pending\n")
-    return Status::ok(0)
+    return Status::ok()

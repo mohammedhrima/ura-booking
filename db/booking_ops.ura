@@ -2,7 +2,7 @@ pub fn all() Promise<Bookings>:
     q Query = {
         cmd: "select",
         table: "bookings join slots on slots.id = bookings.slot_id",
-        cols: "bookings.id, slots.label, bookings.name",
+        cols: ["bookings.id", "slots.label", "bookings.name"],
         order: "bookings.id"
     }
 
@@ -16,11 +16,11 @@ pub fn all() Promise<Bookings>:
         list.push(Booking::from_row(row))
     return Promise::ok(list)
 
-pub fn create(slot_id i32, name String) Status:
+pub fn new(slot_id i32, name String) Status:
     q Query = {
         cmd: "insert",
         table: "bookings",
-        cols: "slot_id, name",
+        cols: ["slot_id", "name"],
         values: $"({slot_id}, '{name}')"
     }
 
@@ -29,4 +29,4 @@ pub fn create(slot_id i32, name String) Status:
             return Status::fail(e)
         case pending():
             return Status::fail("pending\n")
-    return Status::ok(0)
+    return Status::ok()

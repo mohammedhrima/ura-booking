@@ -1,6 +1,6 @@
 fn load_all() Status:
     if tpl_ready:
-        return Status::ok(0)
+        return Status::ok()
     match load_one("web/index.html"):
         case fail(e):
             return Status::fail(e)
@@ -30,4 +30,4 @@ fn load_all() Status:
             return Status::fail(e)
     tpls.redirect = loaded
     tpl_ready = True
-    return Status::ok(0)
+    return Status::ok()

@@ -9,7 +9,7 @@ struct Slot:
 
     pub fn from_row(row Strings) Slot:
         return {
-            id: row[0].toInt(),
+            id: row[0].to<i32>(),
             label: row[1],
             taken: row[2] != "0"
         }

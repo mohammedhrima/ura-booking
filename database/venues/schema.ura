@@ -1,0 +1,11 @@
+fn create() Status:
+    table Table = Table::named("venues")
+        .col("id", Col::serial().primary())
+        .col("slug", Col::text().need())
+        .col("name", Col::text().need())
+        .col("city", Col::text().need())
+        .col("blurb", Col::text().need())
+        .col("about", Col::text().need())
+        .col("image", Col::text().need())
+        .col("tone", Col::text().need())
+    return store.add(&table)

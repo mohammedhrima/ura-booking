@@ -1,0 +1,22 @@
+struct RoomDTO:
+    id i32
+    venueId i32
+    name String
+    seats i32
+    kind String
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put("venueId", Json::num(self.venueId as i64))
+        node.put("name", Json::text(self.name))
+        node.put("seats", Json::num(self.seats as i64))
+        node.put("kind", Json::text(self.kind))
+        return node
+
+operator = (left &RoomDTO, right &RoomDTO):
+    left.id = right.id
+    left.venueId = right.venueId
+    left.name = right.name
+    left.seats = right.seats
+    left.kind = right.kind

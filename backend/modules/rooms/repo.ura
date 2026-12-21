@@ -1,0 +1,11 @@
+pub fn all() Promise<Array<Room>>:
+    return store.table("rooms").order("id").readAll<Room>()
+
+pub fn forVenue(venueId i32) Promise<Array<Room>>:
+    return store.table("rooms")
+        .where("venueId", $"{venueId}")
+        .order("id")
+        .readAll<Room>()
+
+pub fn find(id i32) Promise<Room>:
+    return store.table("rooms").readOne<Room>($"{id}", "unknown room\n")

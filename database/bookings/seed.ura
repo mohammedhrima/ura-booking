@@ -1,0 +1,16 @@
+fn seed() Status:
+    table Table = store.table("bookings")
+    rows Array<BookingDTO> = [
+        {id: 1, slotId: 1, userId: 2, note: "West glass morning.", status: "held"},
+        {id: 2, slotId: 5, userId: 4, note: "Portraits after lunch.", status: "held"},
+        {id: 3, slotId: 6, userId: 6, note: "Quiet start by the port.", status: "held"},
+        {id: 4, slotId: 11, userId: 3, note: "Four friends, one table.", status: "held"},
+        {id: 5, slotId: 16, userId: 2, note: "Tea after the garden.", status: "held"}
+    ]
+    for i in Range::new(0, rows.size):
+        match table.insert(rows[i].json()):
+            case fail(e):
+                return Status::fail(e)
+            case pending():
+                return Status::fail("schema pending\n")
+    return Status::ok()

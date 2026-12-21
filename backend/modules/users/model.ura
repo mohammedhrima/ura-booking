@@ -1,0 +1,46 @@
+type Users = Array<User>
+
+struct User from DTO:
+    id i32
+    name String
+    role String
+    city String
+    bio String
+    hue i32
+    books i32
+
+    use "./repo"
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put("name", Json::text(self.name))
+        node.put("role", Json::text(self.role))
+        node.put("city", Json::text(self.city))
+        node.put("bio", Json::text(self.bio))
+        node.put("hue", Json::num(self.hue as i64))
+        node.put("books", Json::num(self.books as i64))
+        return node
+
+    pub fn fromRow(row Strings) User:
+        books i32 = 0
+        if row.size > 6:
+            books = row[6].to<i32>()
+        return {
+            id: row[0].to<i32>(),
+            name: row[1],
+            role: row[2],
+            city: row[3],
+            bio: row[4],
+            hue: row[5].to<i32>(),
+            books: books
+        }
+
+operator = (left &User, right &User):
+    left.id = right.id
+    left.name = right.name
+    left.role = right.role
+    left.city = right.city
+    left.bio = right.bio
+    left.hue = right.hue
+    left.books = right.books

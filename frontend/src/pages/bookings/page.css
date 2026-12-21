@@ -1,0 +1,50 @@
+.bookings-page {
+  padding: 3.2rem 0 1rem;
+}
+.book-list {
+  display: grid;
+  gap: 1rem;
+}
+.book-card {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  gap: 1.1rem;
+  align-items: center;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.book-card img {
+  width: 180px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.book-card h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.7rem;
+}
+.who-line {
+  margin: 0.5rem 0 0;
+  color: var(--gold);
+}
+.book-actions {
+  display: grid;
+  gap: 0.5rem;
+}
+.empty-card {
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  text-align: center;
+}
+@media (max-width: 800px) {
+  .book-card {
+    grid-template-columns: 1fr;
+  }
+  .book-card img {
+    width: 100%;
+    height: 180px;
+  }
+}

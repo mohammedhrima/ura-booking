@@ -1,0 +1,9 @@
+fn create() Status:
+    table Table = Table::named("users")
+        .col("id", Col::serial().primary())
+        .col("name", Col::text().need())
+        .col("role", Col::text().need())
+        .col("city", Col::text().need())
+        .col("bio", Col::text().need())
+        .col("hue", Col::int().need())
+    return store.add(&table)

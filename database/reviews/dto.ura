@@ -1,0 +1,22 @@
+struct ReviewDTO:
+    id i32
+    venueId i32
+    userId i32
+    stars i32
+    body String
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put("venueId", Json::num(self.venueId as i64))
+        node.put("userId", Json::num(self.userId as i64))
+        node.put("stars", Json::num(self.stars as i64))
+        node.put("body", Json::text(self.body))
+        return node
+
+operator = (left &ReviewDTO, right &ReviewDTO):
+    left.id = right.id
+    left.venueId = right.venueId
+    left.userId = right.userId
+    left.stars = right.stars
+    left.body = right.body

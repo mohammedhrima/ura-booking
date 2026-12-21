@@ -1,0 +1,2 @@
+PORT i32 = 8080
+DBPATH String = "database/booking.db"

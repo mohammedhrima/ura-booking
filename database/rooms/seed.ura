@@ -1,0 +1,20 @@
+fn seed() Status:
+    table Table = store.table("rooms")
+    rows Array<RoomDTO> = [
+        {id: 1, venueId: 1, name: "West Salon", seats: 6, kind: "salon"},
+        {id: 2, venueId: 1, name: "Photo Loft", seats: 3, kind: "studio"},
+        {id: 3, venueId: 2, name: "Linen Room", seats: 2, kind: "suite"},
+        {id: 4, venueId: 2, name: "Shutter Nook", seats: 4, kind: "nook"},
+        {id: 5, venueId: 3, name: "Long Table", seats: 8, kind: "hall"},
+        {id: 6, venueId: 3, name: "Glass Kitchen", seats: 5, kind: "kitchen"},
+        {id: 7, venueId: 4, name: "Garden Lounge", seats: 6, kind: "lounge"},
+        {id: 8, venueId: 4, name: "Clay Studio", seats: 4, kind: "studio"}
+    ]
+    for i in Range::new(0, rows.size):
+        match table.insert(rows[i].json()):
+            case fail(e):
+                return Status::fail(e)
+            case pending():
+                return Status::fail("schema pending\n")
+    return Status::ok()
+

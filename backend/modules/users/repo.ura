@@ -1,0 +1,10 @@
+pub fn all() Promise<Array<User>>:
+    return store.table("users")
+        .countOn("bookings", "userId", "books")
+        .order("id")
+        .readAll<User>()
+
+pub fn find(id i32) Promise<User>:
+    return store.table("users")
+        .countOn("bookings", "userId", "books")
+        .readOne<User>($"{id}", "unknown user\n")

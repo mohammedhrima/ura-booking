@@ -1,0 +1,47 @@
+fn list() Promise<Array<Review>>:
+    return Review::all()
+
+fn leaveReview(
+    venueId i32,
+    userId i32,
+    stars i32,
+    body String
+) Status:
+    if venueId <= 0:
+        return Status::fail("missing venue\n")
+    if userId <= 0:
+        return Status::fail("missing user\n")
+    if stars < 1 or stars > 5:
+        return Status::fail("stars must be 1 to 5\n")
+    if body.size == 0:
+        return Status::fail("missing review\n")
+    if not safeText(body):
+        return Status::fail("bad review\n")
+
+    match User::find(userId):
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("pending\n")
+    match Venue::find(venueId):
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("pending\n")
+    return Review::create(venueId, userId, stars, body)
+
+fn leave(req &Request) Status:
+    doc Json = match readDoc(req):
+               case fail(e):
+                   return Status::fail(e)
+               case pending():
+                   return Status::fail("pending\n")
+               case ok(got):
+                   got
+    dto LeaveReviewDTO = LeaveReviewDTO::fromJson(doc)
+    return leaveReview(
+        dto.venue,
+        dto.user,
+        dto.stars,
+        dto.body
+    )

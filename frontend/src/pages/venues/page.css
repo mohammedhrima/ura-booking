@@ -1,0 +1,59 @@
+.venues-page {
+  padding: 3.2rem 0 1rem;
+}
+.page-hero {
+  margin-bottom: 1.6rem;
+}
+.page-hero h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+}
+.filters {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.4rem;
+  flex-wrap: wrap;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.chip {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--dim);
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+}
+.chip.on,
+.chip:hover {
+  color: var(--fg);
+  border-color: rgba(212, 180, 131, 0.5);
+  background: rgba(212, 180, 131, 0.08);
+}
+.search {
+  min-width: min(280px, 100%);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--fg);
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  outline: none;
+}
+.search:focus {
+  border-color: rgba(212, 180, 131, 0.55);
+}
+.venues-page .venue-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+}
+@media (max-width: 860px) {
+  .venues-page .venue-grid {
+    grid-template-columns: 1fr;
+  }
+}

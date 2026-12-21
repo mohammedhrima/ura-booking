@@ -1,0 +1,16 @@
+fn seed() Status:
+    table Table = store.table("reviews")
+    rows Array<ReviewDTO> = [
+        {id: 1, venueId: 1, userId: 2, stars: 5, body: "The west light stayed."},
+        {id: 2, venueId: 1, userId: 4, stars: 5, body: "Low benches, clean glass."},
+        {id: 3, venueId: 2, userId: 6, stars: 4, body: "Shutters open, linen cool."},
+        {id: 4, venueId: 3, userId: 3, stars: 5, body: "Snow light on the table."},
+        {id: 5, venueId: 4, userId: 2, stars: 5, body: "Plants, clay, and a sofa."}
+    ]
+    for i in Range::new(0, rows.size):
+        match table.insert(rows[i].json()):
+            case fail(e):
+                return Status::fail(e)
+            case pending():
+                return Status::fail("schema pending\n")
+    return Status::ok()

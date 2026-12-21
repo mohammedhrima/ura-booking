@@ -1,0 +1,25 @@
+struct UserDTO:
+    id i32
+    name String
+    role String
+    city String
+    bio String
+    hue i32
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put("name", Json::text(self.name))
+        node.put("role", Json::text(self.role))
+        node.put("city", Json::text(self.city))
+        node.put("bio", Json::text(self.bio))
+        node.put("hue", Json::num(self.hue as i64))
+        return node
+
+operator = (left &UserDTO, right &UserDTO):
+    left.id = right.id
+    left.name = right.name
+    left.role = right.role
+    left.city = right.city
+    left.bio = right.bio
+    left.hue = right.hue

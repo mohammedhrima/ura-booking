@@ -1,0 +1,37 @@
+struct StatsDTO from DTO:
+    venues i32
+    users i32
+    bookings i32
+    slots i32
+    openSlots i32
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put(
+            "venues",
+            Json::num(self.venues as i64)
+        )
+        node.put(
+            "users",
+            Json::num(self.users as i64)
+        )
+        node.put(
+            "bookings",
+            Json::num(self.bookings as i64)
+        )
+        node.put(
+            "slots",
+            Json::num(self.slots as i64)
+        )
+        node.put(
+            "openSlots",
+            Json::num(self.openSlots as i64)
+        )
+        return node
+
+operator = (left &StatsDTO, right &StatsDTO):
+    left.venues = right.venues
+    left.users = right.users
+    left.bookings = right.bookings
+    left.slots = right.slots
+    left.openSlots = right.openSlots

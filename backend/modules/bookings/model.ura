@@ -1,0 +1,68 @@
+type Bookings = Array<Booking>
+
+struct Booking from DTO:
+    id i32
+    slotId i32
+    userId i32
+    note String
+    status String
+    slotLabel String
+    roomName String
+    venueName String
+    venueId i32
+    userName String
+    image String
+
+    use "./repo"
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put(
+            "slotId",
+            Json::num(self.slotId as i64)
+        )
+        node.put(
+            "userId",
+            Json::num(self.userId as i64)
+        )
+        node.put("note", Json::text(self.note))
+        node.put("status", Json::text(self.status))
+        node.put("slot", Json::text(self.slotLabel))
+        node.put("room", Json::text(self.roomName))
+        node.put("venue", Json::text(self.venueName))
+        node.put(
+            "venueId",
+            Json::num(self.venueId as i64)
+        )
+        node.put("user", Json::text(self.userName))
+        node.put("image", Json::text(self.image))
+        return node
+
+    pub fn fromRow(row Strings) Booking:
+        return {
+            id: row[0].to<i32>(),
+            slotId: row[1].to<i32>(),
+            userId: row[2].to<i32>(),
+            note: row[3],
+            status: row[4],
+            slotLabel: row[7],
+            roomName: row[13],
+            venueName: row[18],
+            venueId: row[12].to<i32>(),
+            userName: row[25],
+            image: row[22]
+        }
+
+operator = (left &Booking, right &Booking):
+    left.id = right.id
+    left.slotId = right.slotId
+    left.userId = right.userId
+    left.note = right.note
+    left.status = right.status
+    left.slotLabel = right.slotLabel
+    left.roomName = right.roomName
+    left.venueName = right.venueName
+    left.venueId = right.venueId
+    left.userName = right.userName
+    left.image = right.image

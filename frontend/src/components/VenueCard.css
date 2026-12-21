@@ -1,0 +1,79 @@
+.venue-card {
+  display: grid;
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.015)
+  );
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  overflow: hidden;
+  min-height: 100%;
+  transform: translateY(18px);
+  opacity: 0;
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.7s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  transition-delay: var(--delay, 0ms);
+}
+.venue-card.in {
+  transform: none;
+  opacity: 1;
+}
+.venue-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 180, 131, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+.venue-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.venue-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.venue-card:hover img {
+  transform: scale(1.12);
+}
+.venue-city {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(16, 13, 10, 0.62);
+  backdrop-filter: blur(10px);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.venue-copy {
+  padding: 1.2rem 1.25rem 1.4rem;
+}
+.venue-copy h3 {
+  margin: 0.2rem 0 0.45rem;
+  font:
+    600 1.7rem/1.05 Fraunces,
+    serif;
+}
+.venue-copy p {
+  margin: 0;
+  color: var(--dim);
+}
+.venue-go {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--gold);
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

@@ -1,0 +1,31 @@
+pub fn all() Promise<Array<Booking>>:
+    return store.table("bookings")
+        .with("slots")
+        .with("rooms")
+        .with("venues")
+        .with("users")
+        .order("id")
+        .readAll<Booking>()
+
+pub fn find(id i32) Promise<Booking>:
+    return store.table("bookings")
+        .with("slots")
+        .with("rooms")
+        .with("venues")
+        .with("users")
+        .readOne<Booking>($"{id}", "unknown booking\n")
+
+pub fn create(slotId i32, userId i32, note String) Status:
+    return store.table("bookings").insert(
+        "slotId",
+        slotId,
+        "userId",
+        userId,
+        "note",
+        note,
+        "status",
+        "held"
+    )
+
+pub fn drop(id i32) Status:
+    return store.table("bookings").delete($"{id}")

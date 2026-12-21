@@ -1,0 +1,49 @@
+fn routes() Http:
+    app Http
+
+    app.get("/api/venues", req &Request) Response:
+        rows Array<Venue> = match list():
+                            case fail(e):
+                                fail JsonReply = JsonReply::fail(e.trim())
+                                return Response::internalError().reply(&fail)
+                            case pending():
+                                fail JsonReply = JsonReply::fail("pending")
+                                return Response::internalError().reply(&fail)
+                            case ok(rows):
+                                rows
+        return Response::ok().json(jsonList<Venue>(rows))
+
+    app.docList<Venue>("/api/venues")
+
+    app.get("/api/venues/:id", req &Request) Response:
+        id i32 = req.param("id").to<i32>()
+        node Json = match detail(id):
+                    case fail(e):
+                        fail JsonReply = JsonReply::fail(e.trim())
+                        return Response::notFound().reply(&fail)
+                    case pending():
+                        fail JsonReply = JsonReply::fail("pending")
+                        return Response::internalError().reply(&fail)
+                    case ok(got):
+                        got
+        return Response::ok().json(node)
+
+    detail Json = Json::object()
+    venue Venue
+    room Room
+    slot Slot
+    review Review
+    rooms Json = Json::array()
+    slots Json = Json::array()
+    reviews Json = Json::array()
+    roomDoc Json = room.json()
+    slots.add(slot.json())
+    roomDoc.put("slots", slots)
+    rooms.add(roomDoc)
+    reviews.add(review.json())
+    detail = venue.json()
+    detail.put("roomList", rooms)
+    detail.put("reviews", reviews)
+    empty Json = Json::object()
+    app.doc("GET", "/api/venues/:id", "", "VenueDetail", empty, detail)
+    return app

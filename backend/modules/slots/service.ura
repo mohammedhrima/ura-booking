@@ -1,0 +1,2 @@
+fn list() Promise<Array<Slot>>:
+    return Slot::all()

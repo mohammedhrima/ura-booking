@@ -1,0 +1,38 @@
+type Rooms = Array<Room>
+
+struct Room from DTO:
+    id i32
+    venueId i32
+    name String
+    seats i32
+    kind String
+
+    use "./repo"
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put(
+            "venueId",
+            Json::num(self.venueId as i64)
+        )
+        node.put("name", Json::text(self.name))
+        node.put("seats", Json::num(self.seats as i64))
+        node.put("kind", Json::text(self.kind))
+        return node
+
+    pub fn fromRow(row Strings) Room:
+        return {
+            id: row[0].to<i32>(),
+            venueId: row[1].to<i32>(),
+            name: row[2],
+            seats: row[3].to<i32>(),
+            kind: row[4]
+        }
+
+operator = (left &Room, right &Room):
+    left.id = right.id
+    left.venueId = right.venueId
+    left.name = right.name
+    left.seats = right.seats
+    left.kind = right.kind

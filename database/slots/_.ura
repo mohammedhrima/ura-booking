@@ -1,0 +1,5 @@
+use "./dto"
+
+mod slots:
+    use "./schema"
+    use "./seed"

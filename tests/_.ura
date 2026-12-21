@@ -1,0 +1,157 @@
+use "@/core"
+use "@/cstd"
+use "@/http"
+use "@/json"
+use "@/test"
+
+client Client = Client::tcp("127.0.0.1", 8080)
+
+fn fetch(path String) Promise<Reply>:
+    return client.get(path)
+
+fn send(path String, body Json) Promise<Reply>:
+    return client.post(path, body)
+
+fn alive() bool:
+    match fetch("/api/stats"):
+        case ok(reply):
+            return (reply.status as i32) == 200
+        case fail(_):
+            return False
+        case pending():
+            return False
+    return False
+
+fn boot() Promise<Process>:
+    proc Process = match Process::new():
+                   case fail(e):
+                       return Promise::fail(e)
+                   case pending():
+                       return Promise::fail("fork pending\n")
+                   case ok(got):
+                       got
+    if proc.isChild():
+        match run("./app >/tmp/casa-test.log 2>&1"):
+            case fail(_):
+                exit(1)
+            case pending():
+                exit(1)
+            case ok(_):
+                exit(0)
+        exit(1)
+    for i in Range::new(0, 20):
+        if alive():
+            return Promise::ok(proc)
+        time::sleep(100)
+    proc.kill(cstd::SIGTERM)
+    return Promise::fail("server did not start on 8080\n")
+
+fn page(name String, path String, part String):
+    match fetch(path):
+        case fail(e):
+            test::fail(name, e.trim())
+        case pending():
+            test::fail(name, "pending")
+        case ok(reply):
+            test::holds(name, reply.body, part)
+
+fn openSlot() i32:
+    reply Reply = match fetch("/api/slots"):
+                  case fail(_):
+                      return 0
+                  case pending():
+                      return 0
+                  case ok(got):
+                      got
+    rows Json = match reply.json():
+                case fail(_):
+                    return 0
+                case pending():
+                    return 0
+                case ok(got):
+                    got
+    for i in Range::new(0, rows.list.size):
+        row Json = rows.at(i)
+        if not row.field("taken").asFlag():
+            return row.field("id").asNum() as i32
+    return 0
+
+fn heldId(note String) i32:
+    reply Reply = match fetch("/api/bookings"):
+                  case fail(_):
+                      return 0
+                  case pending():
+                      return 0
+                  case ok(got):
+                      got
+    rows Json = match reply.json():
+                case fail(_):
+                    return 0
+                case pending():
+                    return 0
+                case ok(got):
+                    got
+    for i in Range::new(0, rows.list.size):
+        row Json = rows.at(i)
+        if row.field("note").asText() == note:
+            return row.field("id").asNum() as i32
+    return 0
+
+started bool = False
+kid Process
+if not alive():
+    kid = match boot():
+          case fail(e):
+              io::err(e.chars())
+              return 1
+          case pending():
+              io::err("boot pending\n")
+              return 1
+          case ok(got):
+              got
+    started = True
+
+page("home", "/", "Atelier")
+page("venues-page", "/venues", "Atelier")
+page("stats", "/api/stats", "\"venues\":4")
+page("venues", "/api/venues", "Lumen Studio")
+page("venue", "/api/venues/1", "West Salon")
+page("users", "/api/users", "Jules Park")
+page("bookings", "/api/bookings", "held")
+page("reviews", "/api/reviews", "west light")
+page("docs", "/docs", "API docs")
+page("docs-json", "/docs.json", "/api/stats")
+
+slot i32 = openSlot()
+book Json = Json::object()
+book.put("slot", Json::num(slot as i64))
+book.put("user", Json::num(2))
+book.put("note", Json::text("Makefile test"))
+match send("/api/book", book):
+    case fail(e):
+        test::fail("book", e.trim())
+    case pending():
+        test::fail("book", "pending")
+    case ok(reply):
+        test::holds("book", reply.body, "\"ok\":true")
+
+bid i32 = heldId("Makefile test")
+cancel Json = Json::object()
+cancel.put("id", Json::num(bid as i64))
+cancel.put("user", Json::num(2))
+match send("/api/cancel", cancel):
+    case fail(e):
+        test::fail("cancel", e.trim())
+    case pending():
+        test::fail("cancel", "pending")
+    case ok(reply):
+        test::holds("cancel", reply.body, "\"ok\":true")
+
+if started:
+    kid.kill(cstd::SIGTERM)
+    match kid.wait():
+        case fail(_):
+        case pending():
+        case ok(_):
+
+return test::finish()

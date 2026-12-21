@@ -1,0 +1,17 @@
+fn seed() Status:
+    table Table = store.table("users")
+    rows Array<UserDTO> = [
+        {id: 1, name: "Amina Cole", role: "maker", city: "Lisbon", bio: "Glass studio on the hill.", hue: 28},
+        {id: 2, name: "Jules Park", role: "visitor", city: "Marseille", bio: "Quiet hours for drawing.", hue: 198},
+        {id: 3, name: "Noor Elahi", role: "visitor", city: "Oslo", bio: "Timber, snow light, a bench.", hue: 162},
+        {id: 4, name: "Ren Ito", role: "visitor", city: "Kyoto", bio: "Rooms with plants.", hue: 86},
+        {id: 5, name: "Mira Sol", role: "maker", city: "Porto", bio: "Cedar rooms after rain.", hue: 18},
+        {id: 6, name: "Eden Walsh", role: "visitor", city: "Dublin", bio: "A sofa, a lamp, no agenda.", hue: 312}
+    ]
+    for i in Range::new(0, rows.size):
+        match table.insert(rows[i].json()):
+            case fail(e):
+                return Status::fail(e)
+            case pending():
+                return Status::fail("schema pending\n")
+    return Status::ok()

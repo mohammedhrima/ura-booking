@@ -1,0 +1,229 @@
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+}
+.hero-photo,
+.hero-shade {
+  position: absolute;
+  inset: 0;
+}
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: ken 22s ease-in-out infinite alternate;
+}
+@keyframes ken {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+.hero-shade {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(16, 13, 11, 0.18) 0%,
+      rgba(16, 13, 11, 0.28) 38%,
+      rgba(16, 13, 11, 0.88) 100%
+    ),
+    radial-gradient(
+      800px 400px at 20% 80%,
+      rgba(16, 13, 11, 0.35),
+      transparent 70%
+    );
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 0 0 6.5rem;
+}
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(3rem, 8vw, 6.4rem);
+  line-height: 0.92;
+  max-width: 12ch;
+}
+.hero .lead {
+  color: #efe6d8;
+  font-size: 1.08rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+}
+.hero-scroll {
+  position: absolute;
+  right: 4vw;
+  bottom: 2rem;
+  z-index: 1;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  color: rgba(246, 239, 228, 0.7);
+  writing-mode: vertical-rl;
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+.cities {
+  padding: 1.6rem 0 0.4rem;
+}
+.cities .kicker {
+  margin: 0 0 0.7rem;
+}
+.city-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.city {
+  border: 1px solid var(--line);
+  color: var(--fg);
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+.city:hover,
+.city:focus-visible {
+  border-color: rgba(212, 180, 131, 0.55);
+  background: rgba(212, 180, 131, 0.1);
+  outline: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 2.4rem auto 1rem;
+}
+.stats article {
+  padding: 1.2rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.stats strong {
+  display: block;
+  font:
+    600 2.2rem/1 Fraunces,
+    serif;
+}
+.stats span {
+  color: var(--dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.block {
+  padding: 3.4rem 0 0;
+}
+.block-head {
+  margin-bottom: 1.5rem;
+}
+.block-head h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+.venue-grid,
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.2rem;
+  align-items: center;
+  padding: 4.2rem 0 1rem;
+}
+.split-photo {
+  border-radius: 32px;
+  overflow: hidden;
+  min-height: 420px;
+  box-shadow: var(--shadow);
+}
+.split-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 420px;
+}
+.split h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0 0 1.2rem;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  align-items: baseline;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+.steps strong {
+  color: var(--gold);
+  font-family: Fraunces, serif;
+}
+
+.voice {
+  margin: 0;
+  padding: 1.3rem 1.25rem 1.2rem;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent);
+}
+.voice .stars {
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  margin: 0 0 0.6rem;
+}
+.voice p {
+  margin: 0;
+}
+.voice footer {
+  margin-top: 0.9rem;
+  color: var(--dim);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 860px) {
+  .stats,
+  .venue-grid,
+  .voice-grid,
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    min-height: 84vh;
+  }
+  .hero-copy {
+    padding-bottom: 4.5rem;
+  }
+}

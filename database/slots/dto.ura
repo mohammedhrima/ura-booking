@@ -1,0 +1,25 @@
+struct SlotDTO:
+    id i32
+    roomId i32
+    label String
+    day String
+    hour String
+    taken i32
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put("roomId", Json::num(self.roomId as i64))
+        node.put("label", Json::text(self.label))
+        node.put("day", Json::text(self.day))
+        node.put("hour", Json::text(self.hour))
+        node.put("taken", Json::num(self.taken as i64))
+        return node
+
+operator = (left &SlotDTO, right &SlotDTO):
+    left.id = right.id
+    left.roomId = right.roomId
+    left.label = right.label
+    left.day = right.day
+    left.hour = right.hour
+    left.taken = right.taken

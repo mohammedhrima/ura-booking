@@ -1,0 +1,46 @@
+fn list() Promise<Array<Venue>>:
+    return Venue::all()
+
+fn detail(id i32) Promise<Json>:
+    venue Venue = match Venue::find(id):
+                  case fail(e):
+                      return Promise::fail(e)
+                  case pending():
+                      return Promise::pending()
+                  case ok(got):
+                      got
+
+    rooms Array<Room> = match Room::forVenue(id):
+                  case fail(e):
+                      return Promise::fail(e)
+                  case pending():
+                      return Promise::pending()
+                  case ok(list):
+                      list
+
+    reviews Array<Review> = match Review::forVenue(id):
+                      case fail(e):
+                          return Promise::fail(e)
+                      case pending():
+                          return Promise::pending()
+                      case ok(list):
+                          list
+
+    node Json = venue.json()
+    roomList Json = Json::array()
+    for i in Range::new(0, rooms.size):
+        room Room
+        room = rooms[i]
+        item Json = room.json()
+        slots Array<Slot> = match Slot::forRoom(room.id):
+                      case fail(e):
+                          return Promise::fail(e)
+                      case pending():
+                          return Promise::pending()
+                      case ok(list):
+                          list
+        item.put("slots", jsonList<Slot>(slots))
+        roomList.add(item)
+    node.put("roomList", roomList)
+    node.put("reviews", jsonList<Review>(reviews))
+    return Promise::ok(node)

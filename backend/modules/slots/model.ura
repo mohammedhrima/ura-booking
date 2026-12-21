@@ -1,0 +1,57 @@
+type Slots = Array<Slot>
+
+struct Slot from DTO:
+    id i32
+    roomId i32
+    venueId i32
+    label String
+    day String
+    hour String
+    taken bool
+    roomName String
+    venueName String
+
+    use "./repo"
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put(
+            "roomId",
+            Json::num(self.roomId as i64)
+        )
+        node.put(
+            "venueId",
+            Json::num(self.venueId as i64)
+        )
+        node.put("label", Json::text(self.label))
+        node.put("day", Json::text(self.day))
+        node.put("hour", Json::text(self.hour))
+        node.put("taken", Json::flag(self.taken))
+        node.put("room", Json::text(self.roomName))
+        node.put("venue", Json::text(self.venueName))
+        return node
+
+    pub fn fromRow(row Strings) Slot:
+        return {
+            id: row[0].to<i32>(),
+            roomId: row[1].to<i32>(),
+            venueId: row[7].to<i32>(),
+            label: row[2],
+            day: row[3],
+            hour: row[4],
+            taken: row[5] != "0",
+            roomName: row[8],
+            venueName: row[13]
+        }
+
+operator = (left &Slot, right &Slot):
+    left.id = right.id
+    left.roomId = right.roomId
+    left.venueId = right.venueId
+    left.label = right.label
+    left.day = right.day
+    left.hour = right.hour
+    left.taken = right.taken
+    left.roomName = right.roomName
+    left.venueName = right.venueName

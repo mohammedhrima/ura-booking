@@ -1,6 +1,6 @@
 deps/
-main
 app
+check
 *.ll
 *.o
 *.ucg
@@ -8,3 +8,10 @@ app
 *.db
 *.db-*
 .DS_Store
+frontend/node_modules/
+frontend/out/
+frontend/.ura/main.js
+frontend/.ura/*.js
+frontend/package-lock.json
+@/
+main

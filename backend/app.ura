@@ -1,0 +1,39 @@
+use "@/core"
+use "@/http"
+use "@/json"
+use "@/orm"
+
+use "./settings/settings"
+use "../database"
+use "./shared"
+use "./modules/users"
+use "./modules/rooms"
+use "./modules/slots"
+use "./modules/venues"
+use "./modules/reviews"
+use "./modules/bookings"
+use "./modules/stats"
+
+match setup(DBPATH):
+    case fail(e):
+        io::err(e.chars())
+        return 1
+
+app Http
+app = app.mount(stats::routes())
+    .mount(user::routes())
+    .mount(venue::routes())
+    .mount(room::routes())
+    .mount(slot::routes())
+    .mount(booking::routes())
+    .mount(review::routes())
+    .fallback(serveUi)
+
+match app.listen(PORT):
+    case fail(e):
+        io::err(e.chars())
+        store.close()
+        return 1
+
+store.close()
+return 0

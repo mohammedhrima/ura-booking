@@ -1,0 +1,49 @@
+type Reviews = Array<Review>
+
+struct Review from DTO:
+    id i32
+    venueId i32
+    userId i32
+    stars i32
+    body String
+    userName String
+    venueName String
+
+    use "./repo"
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put(
+            "venueId",
+            Json::num(self.venueId as i64)
+        )
+        node.put(
+            "userId",
+            Json::num(self.userId as i64)
+        )
+        node.put("stars", Json::num(self.stars as i64))
+        node.put("body", Json::text(self.body))
+        node.put("user", Json::text(self.userName))
+        node.put("venue", Json::text(self.venueName))
+        return node
+
+    pub fn fromRow(row Strings) Review:
+        return {
+            id: row[0].to<i32>(),
+            venueId: row[1].to<i32>(),
+            userId: row[2].to<i32>(),
+            stars: row[3].to<i32>(),
+            body: row[4],
+            userName: row[6],
+            venueName: row[13]
+        }
+
+operator = (left &Review, right &Review):
+    left.id = right.id
+    left.venueId = right.venueId
+    left.userId = right.userId
+    left.stars = right.stars
+    left.body = right.body
+    left.userName = right.userName
+    left.venueName = right.venueName

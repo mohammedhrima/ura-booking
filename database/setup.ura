@@ -1,0 +1,8 @@
+fn setup(path String) Status:
+    store = Orm::new(Driver::SQLITE)
+    match store.connect(path):
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("db pending\n")
+    return migrateDb()

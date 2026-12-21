@@ -1,0 +1,17 @@
+fn routes() Http:
+    app Http
+
+    app.get("/api/stats", req &Request) Response:
+        stats StatsDTO = match load():
+                         case fail(e):
+                             fail JsonReply = JsonReply::fail(e.trim())
+                             return Response::internalError().reply(&fail)
+                         case pending():
+                             fail JsonReply = JsonReply::fail("pending")
+                             return Response::internalError().reply(&fail)
+                         case ok(got):
+                             got
+        return Response::ok().json(stats.json())
+
+    app.docGet<StatsDTO>("/api/stats")
+    return app

@@ -1,0 +1,12 @@
+.missing {
+  min-height: 62vh;
+  display: grid;
+  align-content: center;
+  gap: 0.8rem;
+  padding: 4rem 0;
+}
+.missing h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  max-width: 12ch;
+}

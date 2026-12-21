@@ -1,0 +1,31 @@
+fn seed() Status:
+    table Table = store.table("slots")
+    rows Array<SlotDTO> = [
+        {id: 1, roomId: 1, label: "Thu 10:00", day: "Thu", hour: "10:00", taken: 1},
+        {id: 2, roomId: 1, label: "Thu 15:00", day: "Thu", hour: "15:00", taken: 0},
+        {id: 3, roomId: 1, label: "Fri 11:00", day: "Fri", hour: "11:00", taken: 0},
+        {id: 4, roomId: 2, label: "Thu 13:00", day: "Thu", hour: "13:00", taken: 0},
+        {id: 5, roomId: 2, label: "Fri 16:00", day: "Fri", hour: "16:00", taken: 1},
+        {id: 6, roomId: 3, label: "Thu 09:00", day: "Thu", hour: "09:00", taken: 1},
+        {id: 7, roomId: 3, label: "Fri 18:00", day: "Fri", hour: "18:00", taken: 0},
+        {id: 8, roomId: 4, label: "Sat 11:00", day: "Sat", hour: "11:00", taken: 0},
+        {id: 9, roomId: 4, label: "Sat 16:00", day: "Sat", hour: "16:00", taken: 0},
+        {id: 10, roomId: 5, label: "Fri 10:00", day: "Fri", hour: "10:00", taken: 0},
+        {id: 11, roomId: 5, label: "Fri 14:00", day: "Fri", hour: "14:00", taken: 1},
+        {id: 12, roomId: 5, label: "Sat 12:00", day: "Sat", hour: "12:00", taken: 0},
+        {id: 13, roomId: 6, label: "Sat 09:00", day: "Sat", hour: "09:00", taken: 0},
+        {id: 14, roomId: 6, label: "Sun 11:00", day: "Sun", hour: "11:00", taken: 0},
+        {id: 15, roomId: 7, label: "Fri 17:00", day: "Fri", hour: "17:00", taken: 0},
+        {id: 16, roomId: 7, label: "Sat 15:00", day: "Sat", hour: "15:00", taken: 1},
+        {id: 17, roomId: 8, label: "Sun 10:00", day: "Sun", hour: "10:00", taken: 0},
+        {id: 18, roomId: 8, label: "Sun 14:00", day: "Sun", hour: "14:00", taken: 0},
+        {id: 19, roomId: 1, label: "Sat 10:00", day: "Sat", hour: "10:00", taken: 0},
+        {id: 20, roomId: 3, label: "Sun 16:00", day: "Sun", hour: "16:00", taken: 0}
+    ]
+    for i in Range::new(0, rows.size):
+        match table.insert(rows[i].json()):
+            case fail(e):
+                return Status::fail(e)
+            case pending():
+                return Status::fail("schema pending\n")
+    return Status::ok()

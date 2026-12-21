@@ -1,0 +1,43 @@
+fn routes() Http:
+    app Http
+
+    app.get("/api/bookings", req &Request) Response:
+        rows Array<Booking> = match list():
+                              case fail(e):
+                                  fail JsonReply = JsonReply::fail(e.trim())
+                                  return Response::internalError().reply(&fail)
+                              case pending():
+                                  fail JsonReply = JsonReply::fail("pending")
+                                  return Response::internalError().reply(&fail)
+                              case ok(rows):
+                                  rows
+        return Response::ok().json(jsonList<Booking>(rows))
+
+    app.docList<Booking>("/api/bookings")
+
+    app.post("/api/book", req &Request) Response:
+        match book(req):
+            case fail(e):
+                fail JsonReply = JsonReply::fail(e.trim())
+                return Response::badRequest().reply(&fail)
+            case pending():
+                fail JsonReply = JsonReply::fail("pending")
+                return Response::internalError().reply(&fail)
+        ok JsonReply = JsonReply::ok()
+        return Response::ok().reply(&ok)
+
+    app.docPost<BookDTO>("/api/book")
+
+    app.post("/api/cancel", req &Request) Response:
+        match cancel(req):
+            case fail(e):
+                fail JsonReply = JsonReply::fail(e.trim())
+                return Response::badRequest().reply(&fail)
+            case pending():
+                fail JsonReply = JsonReply::fail("pending")
+                return Response::internalError().reply(&fail)
+        ok JsonReply = JsonReply::ok()
+        return Response::ok().reply(&ok)
+
+    app.docPost<CancelDTO>("/api/cancel")
+    return app

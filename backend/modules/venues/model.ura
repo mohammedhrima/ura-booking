@@ -1,0 +1,64 @@
+type Venues = Array<Venue>
+
+struct Venue from DTO:
+    id i32
+    slug String
+    name String
+    city String
+    blurb String
+    about String
+    image String
+    tone String
+    rooms i32
+    openSlots i32
+
+    use "./repo"
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put("slug", Json::text(self.slug))
+        node.put("name", Json::text(self.name))
+        node.put("city", Json::text(self.city))
+        node.put("blurb", Json::text(self.blurb))
+        node.put("about", Json::text(self.about))
+        node.put("image", Json::text(self.image))
+        node.put("tone", Json::text(self.tone))
+        node.put("rooms", Json::num(self.rooms as i64))
+        node.put(
+            "openSlots",
+            Json::num(self.openSlots as i64)
+        )
+        return node
+
+    pub fn fromRow(row Strings) Venue:
+        rooms i32 = 0
+        openSlots i32 = 0
+        if row.size > 8:
+            rooms = row[8].to<i32>()
+        if row.size > 9:
+            openSlots = row[9].to<i32>()
+        return {
+            id: row[0].to<i32>(),
+            slug: row[1],
+            name: row[2],
+            city: row[3],
+            blurb: row[4],
+            about: row[5],
+            image: row[6],
+            tone: row[7],
+            rooms: rooms,
+            openSlots: openSlots
+        }
+
+operator = (left &Venue, right &Venue):
+    left.id = right.id
+    left.slug = right.slug
+    left.name = right.name
+    left.city = right.city
+    left.blurb = right.blurb
+    left.about = right.about
+    left.image = right.image
+    left.tone = right.tone
+    left.rooms = right.rooms
+    left.openSlots = right.openSlots

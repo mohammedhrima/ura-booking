@@ -1,0 +1,31 @@
+struct VenueDTO:
+    id i32
+    slug String
+    name String
+    city String
+    blurb String
+    about String
+    image String
+    tone String
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put("slug", Json::text(self.slug))
+        node.put("name", Json::text(self.name))
+        node.put("city", Json::text(self.city))
+        node.put("blurb", Json::text(self.blurb))
+        node.put("about", Json::text(self.about))
+        node.put("image", Json::text(self.image))
+        node.put("tone", Json::text(self.tone))
+        return node
+
+operator = (left &VenueDTO, right &VenueDTO):
+    left.id = right.id
+    left.slug = right.slug
+    left.name = right.name
+    left.city = right.city
+    left.blurb = right.blurb
+    left.about = right.about
+    left.image = right.image
+    left.tone = right.tone

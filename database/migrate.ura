@@ -1,0 +1,78 @@
+struct Migrate:
+    last String
+
+    fn add(got Status) bool:
+        match got:
+            case fail(e):
+                self.last = e
+                return False
+            case pending():
+                self.last = "schema pending\n"
+                return False
+            case ok():
+                return True
+
+    fn dropAll() Status:
+        names Array<String> = [
+            "reviews",
+            "bookings",
+            "slots",
+            "rooms",
+            "venues"
+        ]
+        for i in Range::new(0, names.size):
+            if not self.add(store.table(names[i]).drop()):
+                return Status::fail(self.last)
+        return Status::ok()
+
+    fn resetOld() Status:
+        if tableNamed("users"):
+            return Status::ok()
+        return self.dropAll()
+
+    fn createAll() Status:
+        if not self.add(users::create()):
+            return Status::fail(self.last)
+        if not self.add(venues::create()):
+            return Status::fail(self.last)
+        if not self.add(rooms::create()):
+            return Status::fail(self.last)
+        if not self.add(slots::create()):
+            return Status::fail(self.last)
+        if not self.add(bookings::create()):
+            return Status::fail(self.last)
+        if not self.add(reviews::create()):
+            return Status::fail(self.last)
+        if not self.add(store.migrate()):
+            return Status::fail(self.last)
+        return Status::ok()
+
+    fn seedAll() Status:
+        if store.table("users").count() > 0:
+            return Status::ok()
+        if not self.add(users::seed()):
+            return Status::fail(self.last)
+        if not self.add(venues::seed()):
+            return Status::fail(self.last)
+        if not self.add(rooms::seed()):
+            return Status::fail(self.last)
+        if not self.add(slots::seed()):
+            return Status::fail(self.last)
+        if not self.add(bookings::seed()):
+            return Status::fail(self.last)
+        if not self.add(reviews::seed()):
+            return Status::fail(self.last)
+        return Status::ok()
+
+    fn run() Status:
+        if not self.add(self.resetOld()):
+            return Status::fail(self.last)
+        if not self.add(self.createAll()):
+            return Status::fail(self.last)
+        if not self.add(self.seedAll()):
+            return Status::fail(self.last)
+        return Status::ok()
+
+fn migrateDb() Status:
+    job Migrate
+    return job.run()

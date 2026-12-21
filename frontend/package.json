@@ -1,0 +1,20 @@
+{
+  "name": "ura-booking",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Booking UI built with UraJS",
+  "type": "module",
+  "scripts": {
+    "start": "node ./scripts/commands/dev.ts",
+    "dev": "node ./scripts/commands/dev.ts",
+    "build": "node ./scripts/commands/build.ts",
+    "typecheck": "tsc --noEmit -p scripts/tsconfig.json"
+  },
+  "dependencies": {
+    "linkedom": "^0.18.9",
+    "typescript": "^5.6.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22"
+  }
+}

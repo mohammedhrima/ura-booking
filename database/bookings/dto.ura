@@ -1,0 +1,22 @@
+struct BookingDTO:
+    id i32
+    slotId i32
+    userId i32
+    note String
+    status String
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put("slotId", Json::num(self.slotId as i64))
+        node.put("userId", Json::num(self.userId as i64))
+        node.put("note", Json::text(self.note))
+        node.put("status", Json::text(self.status))
+        return node
+
+operator = (left &BookingDTO, right &BookingDTO):
+    left.id = right.id
+    left.slotId = right.slotId
+    left.userId = right.userId
+    left.note = right.note
+    left.status = right.status

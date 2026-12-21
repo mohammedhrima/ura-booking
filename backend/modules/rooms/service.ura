@@ -1,0 +1,2 @@
+fn list() Promise<Array<Room>>:
+    return Room::all()

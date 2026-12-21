@@ -1,0 +1,22 @@
+fn load() Promise<StatsDTO>:
+    openQ Query = Query::select("slots")
+        .cols(["count(*)"])
+        .where("taken = 0")
+    openRows Rows = match store.db.execute(openQ):
+                    case fail(e):
+                        return Promise::fail(e)
+                    case pending():
+                        return Promise::pending()
+                    case ok(r):
+                        r
+    openCount i32 = 0
+    if openRows.size > 0 and openRows[0].size > 0:
+        openCount = openRows[0][0].to<i32>()
+    stats StatsDTO = {
+        venues: store.table("venues").count(),
+        users: store.table("users").count(),
+        bookings: store.table("bookings").count(),
+        slots: store.table("slots").count(),
+        openSlots: openCount
+    }
+    return Promise::ok(stats)

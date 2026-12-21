@@ -1,0 +1,12 @@
+pub fn all() Promise<Array<Venue>>:
+    return store.table("venues")
+        .countOn("rooms", "venueId", "rooms")
+        .countOn("slots", "roomId", "openSlots", "taken", "0")
+        .order("id")
+        .readAll<Venue>()
+
+pub fn find(id i32) Promise<Venue>:
+    return store.table("venues")
+        .countOn("rooms", "venueId", "rooms")
+        .countOn("slots", "roomId", "openSlots", "taken", "0")
+        .readOne<Venue>($"{id}", "unknown venue\n")

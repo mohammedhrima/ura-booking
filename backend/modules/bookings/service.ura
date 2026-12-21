@@ -1,0 +1,90 @@
+fn list() Promise<Array<Booking>>:
+    return Booking::all()
+
+fn bookSlot(slotId i32, userId i32, note String) Status:
+    if slotId <= 0:
+        return Status::fail("missing slot\n")
+    if userId <= 0:
+        return Status::fail("missing user\n")
+    if not safeText(note):
+        return Status::fail("bad note\n")
+
+    user User = match User::find(userId):
+                case fail(e):
+                    return Status::fail(e)
+                case pending():
+                    return Status::fail("pending\n")
+                case ok(got):
+                    got
+
+    slot Slot = match Slot::find(slotId):
+                case fail(e):
+                    return Status::fail(e)
+                case pending():
+                    return Status::fail("pending\n")
+                case ok(got):
+                    got
+
+    if slot.taken:
+        return Status::fail("slot already taken\n")
+
+    match Booking::create(slot.id, user.id, note):
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("pending\n")
+    return slot.markTaken()
+
+fn cancelBooking(bookingId i32, userId i32) Status:
+    if bookingId <= 0:
+        return Status::fail("missing booking\n")
+    if userId <= 0:
+        return Status::fail("missing user\n")
+
+    row Booking = match Booking::find(bookingId):
+                  case fail(e):
+                      return Status::fail(e)
+                  case pending():
+                      return Status::fail("pending\n")
+                  case ok(got):
+                      got
+
+    if row.userId != userId:
+        return Status::fail("not your booking\n")
+
+    slot Slot = match Slot::find(row.slotId):
+                case fail(e):
+                    return Status::fail(e)
+                case pending():
+                    return Status::fail("pending\n")
+                case ok(got):
+                    got
+
+    match Booking::drop(row.id):
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("pending\n")
+    return slot.markOpen()
+
+fn book(req &Request) Status:
+    doc Json = match readDoc(req):
+               case fail(e):
+                   return Status::fail(e)
+               case pending():
+                   return Status::fail("pending\n")
+               case ok(got):
+                   got
+    dto BookDTO = BookDTO::fromJson(doc)
+    return bookSlot(dto.slot, dto.user, dto.note)
+
+fn cancel(req &Request) Status:
+    doc Json = match readDoc(req):
+               case fail(e):
+                   return Status::fail(e)
+               case pending():
+                   return Status::fail("pending\n")
+               case ok(got):
+                   got
+    dto CancelDTO = CancelDTO::fromJson(doc)
+    return cancelBooking(dto.id, dto.user)

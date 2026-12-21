@@ -1,0 +1,30 @@
+struct LeaveReviewDTO from DTO:
+    venue i32
+    user i32
+    stars i32
+    body String
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("venue", Json::num(self.venue as i64))
+        node.put("user", Json::num(self.user as i64))
+        node.put("stars", Json::num(self.stars as i64))
+        node.put("body", Json::text(self.body))
+        return node
+
+    pub fn fromJson(doc Json) LeaveReviewDTO:
+        return {
+            venue: doc.field("venue").asNum() as i32,
+            user: doc.field("user").asNum() as i32,
+            stars: doc.field("stars").asNum() as i32,
+            body: doc.field("body").asText()
+        }
+
+operator = (
+    left &LeaveReviewDTO,
+    right &LeaveReviewDTO
+):
+    left.venue = right.venue
+    left.user = right.user
+    left.stars = right.stars
+    left.body = right.body

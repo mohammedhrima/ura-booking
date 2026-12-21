@@ -1,0 +1,8 @@
+fn create() Status:
+    table Table = Table::named("reviews")
+        .col("id", Col::serial().primary())
+        .col("venueId", Col::int().need().pointsTo("venues", "id"))
+        .col("userId", Col::int().need().pointsTo("users", "id"))
+        .col("stars", Col::int().need())
+        .col("body", Col::text().need())
+    return store.add(&table)

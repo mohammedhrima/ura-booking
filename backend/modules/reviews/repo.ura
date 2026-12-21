@@ -1,0 +1,26 @@
+pub fn all() Promise<Array<Review>>:
+    return store.table("reviews")
+        .with("users")
+        .with("venues")
+        .order("id")
+        .readAll<Review>()
+
+pub fn forVenue(venueId i32) Promise<Array<Review>>:
+    return store.table("reviews")
+        .with("users")
+        .with("venues")
+        .where("venueId", $"{venueId}")
+        .order("id")
+        .readAll<Review>()
+
+pub fn create(venueId i32, userId i32, stars i32, body String) Status:
+    return store.table("reviews").insert(
+        "venueId",
+        venueId,
+        "userId",
+        userId,
+        "stars",
+        stars,
+        "body",
+        body
+    )

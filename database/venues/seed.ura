@@ -1,0 +1,15 @@
+fn seed() Status:
+    table Table = store.table("venues")
+    rows Array<VenueDTO> = [
+        {id: 1, slug: "lumen", name: "Lumen Studio", city: "Lisbon", blurb: "Sun room above the river.", about: "West glass and low benches.", image: "/assets/lumen.jpg", tone: "cream"},
+        {id: 2, slug: "tide", name: "Tide Studio", city: "Marseille", blurb: "Linen, shutters, sea air.", about: "One quiet floor above the port.", image: "/assets/tide.jpg", tone: "tide"},
+        {id: 3, slug: "north", name: "North Studio", city: "Oslo", blurb: "Timber and snow light.", about: "A bright floor by the trees.", image: "/assets/north.jpg", tone: "pine"},
+        {id: 4, slug: "cedar", name: "Cedar Studio", city: "Porto", blurb: "Plants, clay, a lounge.", about: "Garden room with a long sofa.", image: "/assets/cedar.jpg", tone: "clay"}
+    ]
+    for i in Range::new(0, rows.size):
+        match table.insert(rows[i].json()):
+            case fail(e):
+                return Status::fail(e)
+            case pending():
+                return Status::fail("schema pending\n")
+    return Status::ok()

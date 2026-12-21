@@ -1,0 +1,8 @@
+fn create() Status:
+    table Table = Table::named("bookings")
+        .col("id", Col::serial().primary())
+        .col("slotId", Col::int().need().pointsTo("slots", "id"))
+        .col("userId", Col::int().need().pointsTo("users", "id"))
+        .col("note", Col::text().need())
+        .col("status", Col::text().need())
+    return store.add(&table)

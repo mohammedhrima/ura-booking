@@ -1,0 +1,5 @@
+fn list() Promise<Array<User>>:
+    return User::all()
+
+fn find(id i32) Promise<User>:
+    return User::find(id)

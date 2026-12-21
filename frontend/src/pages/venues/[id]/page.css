@@ -1,0 +1,158 @@
+.venue-hero {
+  position: relative;
+  min-height: 58vh;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+}
+.venue-hero img,
+.venue-hero-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.venue-hero img {
+  animation: ken 18s ease-in-out infinite alternate;
+}
+.venue-hero-shade {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 13, 11, 0.1),
+    rgba(16, 13, 11, 0.86)
+  );
+}
+.venue-hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 0 0 3rem;
+}
+.venue-hero h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
+}
+.venue-body {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr;
+  gap: 1.5rem;
+  padding: 2rem 0 1rem;
+}
+.about {
+  font-size: 1.12rem;
+  color: #eadfce;
+}
+.room {
+  margin: 1.2rem 0;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.room header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+.room h2 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+.room header span {
+  color: var(--dim);
+}
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 0.6rem;
+}
+.slot {
+  display: grid;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 0.8rem 0.75rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--fg);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.slot:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 180, 131, 0.45);
+}
+.slot.on {
+  background: rgba(212, 180, 131, 0.14);
+  border-color: var(--gold);
+}
+.slot.taken {
+  opacity: 0.45;
+  cursor: default;
+}
+.slot strong {
+  font-family: Fraunces, serif;
+}
+.slot small {
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+}
+.slot.taken small {
+  color: var(--dim);
+}
+.book-panel {
+  position: sticky;
+  top: 5.5rem;
+  align-self: start;
+  padding: 1.3rem;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background: rgba(23, 19, 16, 0.9);
+  box-shadow: var(--shadow);
+}
+.book-panel h2 {
+  margin: 0.2rem 0 0.4rem;
+}
+.book-panel form,
+.review-form {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+.book-panel textarea,
+.review-form textarea,
+.review-form select {
+  width: 100%;
+  min-height: 90px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--fg);
+  padding: 0.8rem;
+  resize: vertical;
+}
+.review-form select {
+  min-height: 0;
+}
+.reviews {
+  margin-top: 2rem;
+  display: grid;
+  gap: 0.8rem;
+}
+.reviews h2 {
+  margin: 0 0 0.4rem;
+}
+@media (max-width: 900px) {
+  .venue-body {
+    grid-template-columns: 1fr;
+  }
+  .book-panel {
+    position: static;
+  }
+}

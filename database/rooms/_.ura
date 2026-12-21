@@ -1,0 +1,5 @@
+use "./dto"
+
+mod rooms:
+    use "./schema"
+    use "./seed"

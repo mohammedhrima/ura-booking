@@ -1,0 +1,26 @@
+pub fn all() Promise<Array<Slot>>:
+    return store.table("slots")
+        .with("rooms")
+        .with("venues")
+        .order("id")
+        .readAll<Slot>()
+
+pub fn forRoom(roomId i32) Promise<Array<Slot>>:
+    return store.table("slots")
+        .with("rooms")
+        .with("venues")
+        .where("roomId", $"{roomId}")
+        .order("id")
+        .readAll<Slot>()
+
+pub fn find(id i32) Promise<Slot>:
+    return store.table("slots")
+        .with("rooms")
+        .with("venues")
+        .readOne<Slot>($"{id}", "unknown slot\n")
+
+fn markTaken() Status:
+    return store.table("slots").update($"{self.id}", "taken", 1)
+
+fn markOpen() Status:
+    return store.table("slots").update($"{self.id}", "taken", 0)

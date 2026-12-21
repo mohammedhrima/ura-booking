@@ -1,0 +1,43 @@
+struct BookDTO from DTO:
+    slot i32
+    user i32
+    note String
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("slot", Json::num(self.slot as i64))
+        node.put("user", Json::num(self.user as i64))
+        node.put("note", Json::text(self.note))
+        return node
+
+    pub fn fromJson(doc Json) BookDTO:
+        return {
+            slot: doc.field("slot").asNum() as i32,
+            user: doc.field("user").asNum() as i32,
+            note: doc.field("note").asText()
+        }
+
+operator = (left &BookDTO, right &BookDTO):
+    left.slot = right.slot
+    left.user = right.user
+    left.note = right.note
+
+struct CancelDTO from DTO:
+    id i32
+    user i32
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put("user", Json::num(self.user as i64))
+        return node
+
+    pub fn fromJson(doc Json) CancelDTO:
+        return {
+            id: doc.field("id").asNum() as i32,
+            user: doc.field("user").asNum() as i32
+        }
+
+operator = (left &CancelDTO, right &CancelDTO):
+    left.id = right.id
+    left.user = right.user

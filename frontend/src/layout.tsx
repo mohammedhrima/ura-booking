@@ -1,62 +1,12 @@
-import Ura, { State, getCurrentRoute, onNavigate } from "ura";
-import { useQuery } from "./services/query.js";
-import api from "./services/api.js";
-import { active, currentUserId } from "./services/session.js";
-import type { User } from "./services/types.js";
-
-function paintChrome() {
-  const top = document.querySelector(".top");
-  const onScroll = () => {
-    if (!top) return;
-    top.classList.toggle("scrolled", window.scrollY > 18);
-  };
-  onScroll();
-
-  const seen = new WeakSet<Element>();
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) entry.target.classList.add("in");
-      }
-    },
-    { threshold: 0.01, rootMargin: "80px 0px 80px 0px" },
-  );
-  const scan = () => {
-    for (const node of Array.from(document.querySelectorAll("[data-reveal]"))) {
-      if (seen.has(node)) continue;
-      seen.add(node);
-      io.observe(node);
-      const box = node.getBoundingClientRect();
-      if (box.bottom > 0 && box.top < window.innerHeight) node.classList.add("in");
-    }
-  };
-  scan();
-
-  const state = window as any;
-  if (state.__casaChrome) {
-    state.__casaScan = scan;
-    scan();
-    return;
-  }
-  state.__casaChrome = true;
-  state.__casaScan = scan;
-  window.addEventListener("scroll", onScroll, { passive: true });
-  const mo = new MutationObserver(() => state.__casaScan?.());
-  mo.observe(document.body, { childList: true, subtree: true });
-}
+import { paintChrome, useLayout } from "./hooks.js";
 
 function Layout(props: { children?: unknown }, children: unknown) {
-  const path = getCurrentRoute();
-  const users = useQuery<User[]>("users", () => api.get<User[]>("/api/users"));
-  const [menu, setMenu] = State(false);
-  const me = (users.data || []).find((user) => user.id === currentUserId());
-
-  onNavigate(() => setMenu(false));
+  const chrome = useLayout();
 
   return (
     <div className="shell">
       <exec call={() => paintChrome()} />
-      <header className={`top ${menu() ? "open" : ""}`}>
+      <header className={`top ${chrome.menu ? "open" : ""}`}>
         <a className="logo" href="/">
           <span className="mark">A</span>
           <span>
@@ -68,26 +18,26 @@ function Layout(props: { children?: unknown }, children: unknown) {
           className="burger"
           type="button"
           aria-label="Menu"
-          onclick={() => setMenu(!menu())}
+          onclick={chrome.toggleMenu}
         >
           <span></span>
           <span></span>
         </button>
         <nav className="nav">
-          <a className={active("/") ? "on" : ""} href="/">Home</a>
-          <a className={active("/venues") ? "on" : ""} href="/venues">Studios</a>
-          <a className={active("/bookings") ? "on" : ""} href="/bookings">Sessions</a>
-          <a className={active("/people") ? "on" : ""} href="/people">People</a>
+          <a className={chrome.homeOn ? "on" : ""} href="/">Home</a>
+          <a className={chrome.venuesOn ? "on" : ""} href="/venues">Studios</a>
+          <a className={chrome.bookingsOn ? "on" : ""} href="/bookings">Sessions</a>
+          <a className={chrome.peopleOn ? "on" : ""} href="/people">People</a>
         </nav>
         <a className="who" href="/people">
-          <span className="avatar" style={{ "--hue": String(me?.hue ?? 28) }}>{me ? me.name.slice(0, 1) : "·"}</span>
+          <span className="avatar" style={{ "--hue": String(chrome.me?.hue ?? 28) }}>{chrome.me ? chrome.me.name.slice(0, 1) : "·"}</span>
           <span className="who-copy">
-            <strong>{me ? me.name : "Person"}</strong>
-            <small>{me ? me.role : "choose a person"}</small>
+            <strong>{chrome.me ? chrome.me.name : "Person"}</strong>
+            <small>{chrome.me ? chrome.me.role : "choose a person"}</small>
           </span>
         </a>
       </header>
-      <div className="page" key={path}>{children}</div>
+      <div className="page" key={chrome.path}>{children}</div>
       <footer className="foot">
         <div>
           <p className="logo-mini">Atelier</p>

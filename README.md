@@ -58,6 +58,7 @@ make backend
 | `/venues/:id` | rooms, slots, sessions, notes |
 | `/bookings` | held sessions, release |
 | `/people` | makers and visitors, switch who you are |
+| `/docs` | API routes with input and output |
 
 ## Layout
 

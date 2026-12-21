@@ -6,15 +6,3 @@ fn safeText(text String) bool:
         if c == '>' or c == ';' or c == '\\':
             return False
     return True
-
-fn readDoc(req &Request) Promise<Json>:
-    doc Json = match req.json():
-               case fail(e):
-                   return Promise::fail(e)
-               case pending():
-                   return Promise::pending()
-               case ok(got):
-                   got
-    if doc.kind != JsonKind::MAP:
-        return Promise::fail("orm: input wants an object\n")
-    return Promise::ok(doc)

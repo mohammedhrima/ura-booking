@@ -68,7 +68,7 @@ fn cancelBooking(bookingId i32, userId i32) Status:
     return slot.markOpen()
 
 fn book(req &Request) Status:
-    doc Json = match readDoc(req):
+    doc Json = match req.doc():
                case fail(e):
                    return Status::fail(e)
                case pending():
@@ -79,7 +79,7 @@ fn book(req &Request) Status:
     return bookSlot(dto.slot, dto.user, dto.note)
 
 fn cancel(req &Request) Status:
-    doc Json = match readDoc(req):
+    doc Json = match req.doc():
                case fail(e):
                    return Status::fail(e)
                case pending():

@@ -20,14 +20,15 @@ match setup(DBPATH):
         return 1
 
 app Http
-app = app.mount(stats::routes())
-    .mount(user::routes())
-    .mount(venue::routes())
-    .mount(room::routes())
-    .mount(slot::routes())
-    .mount(booking::routes())
-    .mount(review::routes())
-    .fallback(serveUi)
+app = app.mount(
+    stats::routes(),
+    user::routes(),
+    venue::routes(),
+    room::routes(),
+    slot::routes(),
+    booking::routes(),
+    review::routes()
+).fallback(serveUi)
 
 match app.listen(PORT):
     case fail(e):

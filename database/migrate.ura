@@ -1,17 +1,6 @@
-struct Migrate:
-    last String
+use "@/db"
 
-    fn add(got Status) bool:
-        match got:
-            case fail(e):
-                self.last = e
-                return False
-            case pending():
-                self.last = "schema pending\n"
-                return False
-            case ok():
-                return True
-
+struct AppMigrate from Migrate:
     fn dropAll() Status:
         names Array<String> = [
             "reviews",
@@ -74,5 +63,5 @@ struct Migrate:
         return Status::ok()
 
 fn migrateDb() Status:
-    job Migrate
+    job AppMigrate
     return job.run()

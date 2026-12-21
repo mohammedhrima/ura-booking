@@ -1,4 +1,4 @@
-import type { Venue } from "../services/types.js";
+import type { Venue } from "@/services/types.js";
 
 function VenueCard(props: { venue: Venue; delay?: number }) {
 	const venue = props.venue;

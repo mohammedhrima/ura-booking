@@ -1,20 +1,12 @@
-import { useQuery } from "../../services/query.js";
-import api from "../../services/api.js";
-import VenueCard from "../../components/VenueCard.js";
-import { stars } from "../../services/session.js";
-import type { Review, Stats, Venue } from "../../services/types.js";
+import VenueCard from "@/components/VenueCard.js";
+import { stars } from "@/services/session.js";
+import type { Review, Venue } from "@/services/types.js";
+import { useHome } from "./hooks.js";
 
 export const title = "Atelier · studios by the hour";
 
 function Home() {
-	const venues = useQuery<Venue[]>("venues", () => api.get<Venue[]>("/api/venues"));
-	const reviews = useQuery<Review[]>("reviews", () => api.get<Review[]>("/api/reviews"));
-	const stats = useQuery<Stats>("stats", () => api.get<Stats>("/api/stats"));
-	const list = venues.data || [];
-	const voices = reviews.data || [];
-	const counts = stats.data;
-	const places = [...new Set(list.map((venue) => venue.city))];
-	const cities = places.length > 0 ? places : ["Lisbon", "Marseille", "Oslo", "Porto"];
+	const home = useHome();
 
 	return (
 		<main>
@@ -38,7 +30,7 @@ function Home() {
 			<section className="cities wrap">
 				<p className="kicker">Studios by city</p>
 				<div className="city-row">
-					<ura-loop on={cities} by="">
+					<ura-loop on={home.cities} by="">
 						{(name: string) => (
 							<a className="city" href={`/venues?city=${name}`}>{name}</a>
 						)}
@@ -47,10 +39,10 @@ function Home() {
 			</section>
 
 			<section className="wrap stats" data-reveal>
-				<article><strong>{counts ? counts.venues : "·"}</strong><span>studios</span></article>
-				<article><strong>{counts ? counts.openSlots : "·"}</strong><span>open hours</span></article>
-				<article><strong>{counts ? counts.users : "·"}</strong><span>people</span></article>
-				<article><strong>{counts ? counts.bookings : "·"}</strong><span>held sessions</span></article>
+				<article><strong>{home.counts ? home.counts.venues : "·"}</strong><span>studios</span></article>
+				<article><strong>{home.counts ? home.counts.openSlots : "·"}</strong><span>open hours</span></article>
+				<article><strong>{home.counts ? home.counts.users : "·"}</strong><span>people</span></article>
+				<article><strong>{home.counts ? home.counts.bookings : "·"}</strong><span>held sessions</span></article>
 			</section>
 
 			<section className="wrap block">
@@ -59,7 +51,7 @@ function Home() {
 					<h2>Four rooms of weather.</h2>
 				</div>
 				<div className="venue-grid">
-					<ura-loop on={list} by="id">
+					<ura-loop on={home.list} by="id">
 						{(venue: Venue, index: number) => <VenueCard venue={venue} delay={index * 90} />}
 					</ura-loop>
 				</div>
@@ -86,7 +78,7 @@ function Home() {
 					<h2>What the studios remembered.</h2>
 				</div>
 				<div className="voice-grid">
-					<ura-loop on={voices} by="id">
+					<ura-loop on={home.voices} by="id">
 						{(row: Review) => (
 							<blockquote className="voice" data-reveal>
 								<p className="stars">{stars(row.stars)}</p>

@@ -1,5 +1,5 @@
 fn setup(path String) Status:
-    store = Orm::new(Driver::SQLITE)
+    store = Orm::new(Db::Driver::SQLITE)
     match store.connect(path):
         case fail(e):
             return Status::fail(e)

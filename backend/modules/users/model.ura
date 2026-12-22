@@ -1,6 +1,6 @@
 type Users = Array<User>
 
-struct User from DTO:
+struct User from Orm::DTO:
     id i32
     name String
     role String

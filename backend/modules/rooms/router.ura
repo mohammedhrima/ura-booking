@@ -1,17 +1,16 @@
 fn routes() Http:
     app Http
 
-    app.get("/api/rooms", req &Request) Response:
+    app.get("/api/rooms", req &Http::Request) Http::Response:
         rows Array<Room> = match list():
                            case fail(e):
-                               fail JsonReply = JsonReply::fail(e.trim())
-                               return Response::internalError().reply(&fail)
+                               fail Http::JsonReply = Http::JsonReply::fail(e.trim())
+                               return Http::Response::internalError().reply(&fail)
                            case pending():
-                               fail JsonReply = JsonReply::fail("pending")
-                               return Response::internalError().reply(&fail)
-                           case ok(rows):
-                               rows
-        return Response::ok().json(jsonList<Room>(rows))
+                               fail Http::JsonReply = Http::JsonReply::fail("pending")
+                               return Http::Response::internalError().reply(&fail)
+                           case ok(rows): rows
+        return Http::Response::ok().json(jsonList<Room>(rows))
 
     app.docList<Room>("/api/rooms")
     return app

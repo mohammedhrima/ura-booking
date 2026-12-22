@@ -1,5 +1,5 @@
 fn tableNamed(name String) bool:
-    q Query = Query::select("sqlite_master")
+    q Db::Query = Db::Query::select("sqlite_master")
         .cols(["name"])
         .where($"type = 'table' and name = '{name}'")
 

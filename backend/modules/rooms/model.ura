@@ -1,6 +1,6 @@
 type Rooms = Array<Room>
 
-struct Room from DTO:
+struct Room from Orm::DTO:
     id i32
     venueId i32
     name String

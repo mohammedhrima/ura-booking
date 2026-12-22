@@ -1,4 +1,4 @@
-struct StatsDTO from DTO:
+struct StatsDTO from Orm::DTO:
     venues i32
     users i32
     bookings i32

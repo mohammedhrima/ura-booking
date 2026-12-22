@@ -4,12 +4,12 @@ use "@/http"
 use "@/json"
 use "@/test"
 
-client Client = Client::tcp("127.0.0.1", 8080)
+client Http::Client = Http::Client::tcp("127.0.0.1", 8080)
 
-fn fetch(path String) Promise<Reply>:
+fn fetch(path String) Promise<Http::Reply>:
     return client.get(path)
 
-fn send(path String, body Json) Promise<Reply>:
+fn send(path String, body Json) Promise<Http::Reply>:
     return client.post(path, body)
 
 fn alive() bool:
@@ -24,12 +24,9 @@ fn alive() bool:
 
 fn boot() Promise<Process>:
     proc Process = match Process::new():
-                   case fail(e):
-                       return Promise::fail(e)
-                   case pending():
-                       return Promise::fail("fork pending\n")
-                   case ok(got):
-                       got
+                   case fail(e):   return Promise::fail(e)
+                   case pending(): return Promise::fail("fork pending\n")
+                   case ok(got):   got
     if proc.isChild():
         match run("./app >/tmp/casa-test.log 2>&1"):
             case fail(_):
@@ -56,20 +53,14 @@ fn page(name String, path String, part String):
             test::holds(name, reply.body, part)
 
 fn openSlot() i32:
-    reply Reply = match fetch("/api/slots"):
-                  case fail(_):
-                      return 0
-                  case pending():
-                      return 0
-                  case ok(got):
-                      got
+    reply Http::Reply = match fetch("/api/slots"):
+                  case fail(_):   return 0
+                  case pending(): return 0
+                  case ok(got):   got
     rows Json = match reply.json():
-                case fail(_):
-                    return 0
-                case pending():
-                    return 0
-                case ok(got):
-                    got
+                case fail(_):   return 0
+                case pending(): return 0
+                case ok(got):   got
     for i in Range::new(0, rows.list.size):
         row Json = rows.at(i)
         if not row.field("taken").asFlag():
@@ -77,20 +68,14 @@ fn openSlot() i32:
     return 0
 
 fn heldId(note String) i32:
-    reply Reply = match fetch("/api/bookings"):
-                  case fail(_):
-                      return 0
-                  case pending():
-                      return 0
-                  case ok(got):
-                      got
+    reply Http::Reply = match fetch("/api/bookings"):
+                  case fail(_):   return 0
+                  case pending(): return 0
+                  case ok(got):   got
     rows Json = match reply.json():
-                case fail(_):
-                    return 0
-                case pending():
-                    return 0
-                case ok(got):
-                    got
+                case fail(_):   return 0
+                case pending(): return 0
+                case ok(got):   got
     for i in Range::new(0, rows.list.size):
         row Json = rows.at(i)
         if row.field("note").asText() == note:
@@ -107,8 +92,7 @@ if not alive():
           case pending():
               io::err("boot pending\n")
               return 1
-          case ok(got):
-              got
+          case ok(got): got
     started = True
 
 page("home", "/", "Atelier")

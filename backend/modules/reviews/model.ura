@@ -1,6 +1,6 @@
 type Reviews = Array<Review>
 
-struct Review from DTO:
+struct Review from Orm::DTO:
     id i32
     venueId i32
     userId i32

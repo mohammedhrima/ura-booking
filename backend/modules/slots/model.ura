@@ -1,6 +1,6 @@
 type Slots = Array<Slot>
 
-struct Slot from DTO:
+struct Slot from Orm::DTO:
     id i32
     roomId i32
     venueId i32

@@ -1,4 +1,4 @@
-struct BookDTO from DTO:
+struct BookDTO from Orm::DTO:
     slot i32
     user i32
     note String
@@ -22,7 +22,7 @@ operator = (left &BookDTO, right &BookDTO):
     left.user = right.user
     left.note = right.note
 
-struct CancelDTO from DTO:
+struct CancelDTO from Orm::DTO:
     id i32
     user i32
 

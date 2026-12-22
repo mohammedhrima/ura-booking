@@ -1,6 +1,6 @@
 type Bookings = Array<Booking>
 
-struct Booking from DTO:
+struct Booking from Orm::DTO:
     id i32
     slotId i32
     userId i32

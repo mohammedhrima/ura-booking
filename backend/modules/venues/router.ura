@@ -1,32 +1,30 @@
 fn routes() Http:
     app Http
 
-    app.get("/api/venues", req &Request) Response:
+    app.get("/api/venues", req &Http::Request) Http::Response:
         rows Array<Venue> = match list():
                             case fail(e):
-                                fail JsonReply = JsonReply::fail(e.trim())
-                                return Response::internalError().reply(&fail)
+                                fail Http::JsonReply = Http::JsonReply::fail(e.trim())
+                                return Http::Response::internalError().reply(&fail)
                             case pending():
-                                fail JsonReply = JsonReply::fail("pending")
-                                return Response::internalError().reply(&fail)
-                            case ok(rows):
-                                rows
-        return Response::ok().json(jsonList<Venue>(rows))
+                                fail Http::JsonReply = Http::JsonReply::fail("pending")
+                                return Http::Response::internalError().reply(&fail)
+                            case ok(rows): rows
+        return Http::Response::ok().json(jsonList<Venue>(rows))
 
     app.docList<Venue>("/api/venues")
 
-    app.get("/api/venues/:id", req &Request) Response:
+    app.get("/api/venues/:id", req &Http::Request) Http::Response:
         id i32 = req.param("id").to<i32>()
         node Json = match detail(id):
                     case fail(e):
-                        fail JsonReply = JsonReply::fail(e.trim())
-                        return Response::notFound().reply(&fail)
+                        fail Http::JsonReply = Http::JsonReply::fail(e.trim())
+                        return Http::Response::notFound().reply(&fail)
                     case pending():
-                        fail JsonReply = JsonReply::fail("pending")
-                        return Response::internalError().reply(&fail)
-                    case ok(got):
-                        got
-        return Response::ok().json(node)
+                        fail Http::JsonReply = Http::JsonReply::fail("pending")
+                        return Http::Response::internalError().reply(&fail)
+                    case ok(got): got
+        return Http::Response::ok().json(node)
 
     detail Json = Json::object()
     venue Venue

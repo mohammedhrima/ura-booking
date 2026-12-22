@@ -1,5 +1,5 @@
 fn seed() Status:
-    table Table = store.table("rooms")
+    table Orm::Table = store.table("rooms")
     rows Array<RoomDTO> = [
         {id: 1, venueId: 1, name: "West Salon", seats: 6, kind: "salon"},
         {id: 2, venueId: 1, name: "Photo Loft", seats: 3, kind: "studio"},

@@ -1,5 +1,5 @@
 fn seed() Status:
-    table Table = store.table("users")
+    table Orm::Table = store.table("users")
     rows Array<UserDTO> = [
         {id: 1, name: "Amina Cole", role: "maker", city: "Lisbon", bio: "Glass studio on the hill.", hue: 28},
         {id: 2, name: "Jules Park", role: "visitor", city: "Marseille", bio: "Quiet hours for drawing.", hue: 198},

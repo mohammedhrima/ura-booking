@@ -1,6 +1,6 @@
 type Venues = Array<Venue>
 
-struct Venue from DTO:
+struct Venue from Orm::DTO:
     id i32
     slug String
     name String

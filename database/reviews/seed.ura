@@ -1,5 +1,5 @@
 fn seed() Status:
-    table Table = store.table("reviews")
+    table Orm::Table = store.table("reviews")
     rows Array<ReviewDTO> = [
         {id: 1, venueId: 1, userId: 2, stars: 5, body: "The west light stayed."},
         {id: 2, venueId: 1, userId: 4, stars: 5, body: "Low benches, clean glass."},

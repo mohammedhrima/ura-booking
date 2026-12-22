@@ -1,6 +1,6 @@
 use "@/db"
 
-struct AppMigrate from Migrate:
+struct AppMigrate from Db::Migrate:
     fn dropAll() Status:
         names Array<String> = [
             "reviews",

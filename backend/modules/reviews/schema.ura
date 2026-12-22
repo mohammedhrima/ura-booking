@@ -1,4 +1,4 @@
-struct LeaveReviewDTO from DTO:
+struct LeaveReviewDTO from Orm::DTO:
     venue i32
     user i32
     stars i32

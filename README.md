@@ -92,3 +92,5 @@ make backend
 - [uranest/sqlite](https://github.com/uranest/sqlite)
 - [uranest/json](https://github.com/uranest/json)
 - [uranest/test](https://github.com/uranest/test)
+- [uranest.github.io/website](https://uranest.github.io/website)
+- [github.com/uranest](https://github.com/uranest)

@@ -1,5 +1,4 @@
 use "@/core"
-use "@/cstd"
 use "@/http"
 use "@/json"
 use "@/test"
@@ -21,27 +20,6 @@ fn alive() bool:
         case pending():
             return False
     return False
-
-fn boot() Promise<Process>:
-    proc Process = match Process::new():
-                   case fail(e):   return Promise::fail(e)
-                   case pending(): return Promise::fail("fork pending\n")
-                   case ok(got):   got
-    if proc.isChild():
-        match run("./app >/tmp/casa-test.log 2>&1"):
-            case fail(_):
-                exit(1)
-            case pending():
-                exit(1)
-            case ok(_):
-                exit(0)
-        exit(1)
-    for i in Range::new(0, 20):
-        if alive():
-            return Promise::ok(proc)
-        time::sleep(100)
-    proc.kill(cstd::SIGTERM)
-    return Promise::fail("server did not start on 8080\n")
 
 fn page(name String, path String, part String):
     match fetch(path):
@@ -85,14 +63,10 @@ fn heldId(note String) i32:
 started bool = False
 kid Process
 if not alive():
-    kid = match boot():
-          case fail(e):
-              io::err(e.chars())
-              return 1
-          case pending():
-              io::err("boot pending\n")
-              return 1
-          case ok(got): got
+    kid = match test::serve("./app >/tmp/casa-test.log 2>&1", 8080, 5000):
+          case fail(e):   return test::bail("start", e.trim())
+          case pending(): return test::bail("start", "pending")
+          case ok(got):   got
     started = True
 
 page("home", "/", "Atelier")
@@ -132,10 +106,6 @@ match send("/api/cancel", cancel):
         test::holds("cancel", reply.body, "\"ok\":true")
 
 if started:
-    kid.kill(cstd::SIGTERM)
-    match kid.wait():
-        case fail(_):
-        case pending():
-        case ok(_):
+    test::stop(&kid)
 
 return test::finish()

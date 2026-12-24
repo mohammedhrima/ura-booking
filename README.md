@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/db-SQLite-555" alt="SQLite">
 </p>
 
-![Atelier home](docs/atelier.jpg)
+![Atelier home page](assets/home.jpg)
 
 ```
   frontend/   UraJS pages, layout, images
@@ -32,13 +32,18 @@
 From this folder:
 
 ```
+ura install
 make test
 make run
 ```
 
-`make test` builds the app, then runs `ura tests`.
+`ura install` gets the packages in `ura.lock`.
+
+`make test` builds the app, compiles `tests/` with `ura tests`, then runs `./check`.
 
 `make run` serves `http://127.0.0.1:8080`.
+
+Or step by step:
 
 ```
 ura install
@@ -47,7 +52,7 @@ make backend
 ./app
 ```
 
-`make reset` drops `database/booking.db` so the seed can write the tables again.
+`make reset` drops `database/booking.db`, then runs `make run`, so the seed writes the tables again.
 
 ## Pages
 
@@ -60,6 +65,8 @@ make backend
 | `/people` | makers and visitors, switch who you are |
 | `/docs` | API routes with input and output |
 
+![A studio page with rooms, open slots and the booking form](assets/studio.jpg)
+
 ## Layout
 
 | Path | Role |
@@ -67,11 +74,11 @@ make backend
 | `backend/app.ura` | boot + listen |
 | `backend/settings/` | port and db path |
 | `backend/modules/` | users, venues, rooms, slots, bookings, reviews, stats |
-| `backend/shared/` | DTOs, request body, static UI |
+| `backend/shared/` | text check for notes and reviews |
 | `database/` | per-table schema and seed, SQLite file |
 | `frontend/src/` | UraJS pages, layout, images |
 | `tests/` | page and API checks |
-| `Makefile` | frontend, backend, run, reset |
+| `Makefile` | frontend, backend, run, test, reset |
 
 ## Tables
 
@@ -82,15 +89,21 @@ make backend
 - `bookings` join a slot and a user
 - `reviews` join a studio and a user
 
-## Stack
+## Built with
 
-- [Ura](https://github.com/uranest/ura)
-- [UraJS](https://github.com/uranest/ura-js)
-- [uranest/http](https://github.com/uranest/http)
-- [uranest/db](https://github.com/uranest/db)
-- [uranest/orm](https://github.com/uranest/orm)
-- [uranest/sqlite](https://github.com/uranest/sqlite)
-- [uranest/json](https://github.com/uranest/json)
-- [uranest/test](https://github.com/uranest/test)
-- [uranest.github.io/website](https://uranest.github.io/website)
-- [github.com/uranest](https://github.com/uranest)
+| Tool | Used for |
+|---|---|
+| [Ura](https://github.com/uranest/ura) | the compiler |
+| [cstd](https://github.com/uranest/cstd) | C standard library bindings |
+| [core](https://github.com/uranest/core) | Ura standard library: Array, String, io, Map, Set, Pool |
+| [http](https://github.com/uranest/http) | HTTP/1.1 server with Express-style routing |
+| [sqlite](https://github.com/uranest/sqlite) | SQLite bindings |
+| [db](https://github.com/uranest/db) | database facade over SQLite |
+| [json](https://github.com/uranest/json) | JSON parse, build and encode |
+| [orm](https://github.com/uranest/orm) | table models: schema, migrations and rows |
+| [test](https://github.com/uranest/test) | checks for the test suite |
+| [UraJS](https://github.com/uranest/ura-js) | the frontend framework, written in TypeScript |
+| [SQLite](https://github.com/sqlite/sqlite) | the database file |
+| [Node.js](https://github.com/nodejs/node) | builds the frontend (`npm run build`) |
+
+More about Ura: [uranest.github.io/website](https://uranest.github.io/website)

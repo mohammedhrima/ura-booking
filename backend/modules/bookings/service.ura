@@ -1,3 +1,6 @@
+type Req = Http::Request
+type Res = Http::Response
+
 fn list() Promise<Array<Booking>>:
     return Booking::all()
 
@@ -55,7 +58,7 @@ fn cancelBooking(bookingId i32, userId i32) Status:
             return Status::fail("pending\n")
     return slot.markOpen()
 
-fn book(req &Http::Request) Status:
+fn book(req &Req) Status:
     doc Json = match req.doc():
                case fail(e):   return Status::fail(e)
                case pending(): return Status::fail("pending\n")
@@ -63,7 +66,7 @@ fn book(req &Http::Request) Status:
     dto BookDTO = BookDTO::fromJson(doc)
     return bookSlot(dto.slot, dto.user, dto.note)
 
-fn cancel(req &Http::Request) Status:
+fn cancel(req &Req) Status:
     doc Json = match req.doc():
                case fail(e):   return Status::fail(e)
                case pending(): return Status::fail("pending\n")

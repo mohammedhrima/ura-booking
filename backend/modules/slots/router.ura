@@ -1,16 +1,19 @@
+type Req = Http::Request
+type Res = Http::Response
+
 fn routes() Http:
     app Http
 
-    app.get("/api/slots", req &Http::Request) Http::Response:
+    app.get("/api/slots", req &Req) Res:
         slots Array<Slot> = match list():
                             case fail(e):
                                 fail Http::JsonReply = Http::JsonReply::fail(e.trim())
-                                return Http::Response::internalError().reply(&fail)
+                                return Res::internalError().reply(&fail)
                             case pending():
                                 fail Http::JsonReply = Http::JsonReply::fail("pending")
-                                return Http::Response::internalError().reply(&fail)
+                                return Res::internalError().reply(&fail)
                             case ok(rows): rows
-        return Http::Response::ok().json(jsonList<Slot>(slots))
+        return Res::ok().json(jsonList<Slot>(slots))
 
     app.docList<Slot>("/api/slots")
     return app

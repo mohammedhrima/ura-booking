@@ -1,16 +1,19 @@
+type Req = Http::Request
+type Res = Http::Response
+
 fn routes() Http:
     app Http
 
-    app.get("/api/stats", req &Http::Request) Http::Response:
+    app.get("/api/stats", req &Req) Res:
         stats StatsDTO = match load():
                          case fail(e):
                              fail Http::JsonReply = Http::JsonReply::fail(e.trim())
-                             return Http::Response::internalError().reply(&fail)
+                             return Res::internalError().reply(&fail)
                          case pending():
                              fail Http::JsonReply = Http::JsonReply::fail("pending")
-                             return Http::Response::internalError().reply(&fail)
+                             return Res::internalError().reply(&fail)
                          case ok(got): got
-        return Http::Response::ok().json(stats.json())
+        return Res::ok().json(stats.json())
 
     app.docGet<StatsDTO>("/api/stats")
     return app

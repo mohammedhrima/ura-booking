@@ -1,42 +1,45 @@
+type Req = Http::Request
+type Res = Http::Response
+
 fn routes() Http:
     app Http
 
-    app.get("/api/bookings", req &Http::Request) Http::Response:
+    app.get("/api/bookings", req &Req) Res:
         rows Array<Booking> = match list():
                               case fail(e):
                                   fail Http::JsonReply = Http::JsonReply::fail(e.trim())
-                                  return Http::Response::internalError().reply(&fail)
+                                  return Res::internalError().reply(&fail)
                               case pending():
                                   fail Http::JsonReply = Http::JsonReply::fail("pending")
-                                  return Http::Response::internalError().reply(&fail)
+                                  return Res::internalError().reply(&fail)
                               case ok(rows): rows
-        return Http::Response::ok().json(jsonList<Booking>(rows))
+        return Res::ok().json(jsonList<Booking>(rows))
 
     app.docList<Booking>("/api/bookings")
 
-    app.post("/api/book", req &Http::Request) Http::Response:
+    app.post("/api/book", req &Req) Res:
         match book(req):
             case fail(e):
                 fail Http::JsonReply = Http::JsonReply::fail(e.trim())
-                return Http::Response::badRequest().reply(&fail)
+                return Res::badRequest().reply(&fail)
             case pending():
                 fail Http::JsonReply = Http::JsonReply::fail("pending")
-                return Http::Response::internalError().reply(&fail)
+                return Res::internalError().reply(&fail)
         ok Http::JsonReply = Http::JsonReply::ok()
-        return Http::Response::ok().reply(&ok)
+        return Res::ok().reply(&ok)
 
     app.docPost<BookDTO>("/api/book")
 
-    app.post("/api/cancel", req &Http::Request) Http::Response:
+    app.post("/api/cancel", req &Req) Res:
         match cancel(req):
             case fail(e):
                 fail Http::JsonReply = Http::JsonReply::fail(e.trim())
-                return Http::Response::badRequest().reply(&fail)
+                return Res::badRequest().reply(&fail)
             case pending():
                 fail Http::JsonReply = Http::JsonReply::fail("pending")
-                return Http::Response::internalError().reply(&fail)
+                return Res::internalError().reply(&fail)
         ok Http::JsonReply = Http::JsonReply::ok()
-        return Http::Response::ok().reply(&ok)
+        return Res::ok().reply(&ok)
 
     app.docPost<CancelDTO>("/api/cancel")
     return app
